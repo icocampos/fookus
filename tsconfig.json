@@ -8,14 +8,9 @@
     "exactOptionalPropertyTypes": true,
     "noFallthroughCasesInSwitch": true,
     "paths": {
-      "@/*": [
-        "src/*"
-      ]
+      "@/*": ["src/*"]
     },
-    "types": [
-      "jest",
-      "nativewind/types"
-    ]
+    "types": ["jest", "nativewind/types"]
   },
   "include": [
     "src/**/*.ts",

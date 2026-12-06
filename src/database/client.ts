@@ -17,15 +17,19 @@ export const getSQLiteDatabase = (): SQLiteDatabase => {
     return sqliteDatabase
   }
 
-  const nextDatabase = openDatabaseSync(DATABASE_NAME, {
-    enableChangeListener: true,
-  })
+  const nextDatabase = openDatabaseSync(DATABASE_NAME)
 
-  nextDatabase.execSync(`
-    PRAGMA journal_mode = WAL;
-    PRAGMA foreign_keys = ON;
-    PRAGMA busy_timeout = 5000;
-  `)
+  nextDatabase.execSync('PRAGMA foreign_keys = ON')
+
+  try {
+    nextDatabase.execSync('PRAGMA journal_mode = WAL')
+    nextDatabase.execSync('PRAGMA busy_timeout = 5000')
+  } catch (error) {
+    if (__DEV__) {
+      console.warn('[Fookus database] Optional SQLite tuning failed', error)
+    }
+  }
+
   runMigrations(nextDatabase)
   sqliteDatabase = nextDatabase
 

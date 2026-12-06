@@ -23,6 +23,20 @@ import { ThemeProvider } from '@/theme'
 import { FocusRuntimeProvider } from './focus-runtime-provider'
 import { queryClient } from './query-client'
 
+const PREFERENCES_HYDRATION_TIMEOUT_MS = 1_500
+
+const waitForOptionalPreferences = async (): Promise<void> => {
+  await Promise.race([
+    waitForPreferencesHydration(),
+    new Promise<void>((resolve) => {
+      setTimeout(resolve, PREFERENCES_HYDRATION_TIMEOUT_MS)
+    }),
+  ])
+}
+
+const describeError = (error: unknown): string =>
+  error instanceof Error ? error.message : String(error)
+
 export const AppProvider = ({ children }: PropsWithChildren) => {
   const [isReady, setIsReady] = useState(false)
   const [bootstrapError, setBootstrapError] = useState<Error | null>(null)
@@ -42,16 +56,40 @@ export const AppProvider = ({ children }: PropsWithChildren) => {
     setIsReady(false)
 
     try {
-      await waitForPreferencesHydration()
+      await initializeI18n({ languagePreference: 'system' })
+
+      try {
+        await waitForOptionalPreferences()
+      } catch (error) {
+        console.warn('[Fookus bootstrap] Preferences unavailable', error)
+      }
+
       await initializeI18n({
         languagePreference: usePreferencesStore.getState().languagePreference,
       })
-      await initializeDatabase()
-      await getRepositories().localProfiles.ensure(DEFAULT_LOCAL_PROFILE_ID)
-      await useFocusSessionStore.getState().recover()
-      await localNotificationService.initialize()
+
+      try {
+        await initializeDatabase()
+        await getRepositories().localProfiles.ensure(DEFAULT_LOCAL_PROFILE_ID)
+      } catch (error) {
+        throw new Error(`SQLite initialization failed: ${describeError(error)}`)
+      }
+
+      try {
+        await useFocusSessionStore.getState().recover()
+      } catch (error) {
+        console.warn('[Fookus bootstrap] Session recovery skipped', error)
+      }
+
+      try {
+        await localNotificationService.initialize()
+      } catch (error) {
+        console.warn('[Fookus bootstrap] Notifications unavailable', error)
+      }
+
       setIsReady(true)
     } catch (error) {
+      console.error('[Fookus bootstrap] Fatal initialization error', error)
       setBootstrapError(
         error instanceof Error ? error : new Error(String(error)),
       )
@@ -77,16 +115,20 @@ export const AppProvider = ({ children }: PropsWithChildren) => {
       return
     }
 
-    void getRepositories().settings.save({
-      userId: DEFAULT_LOCAL_PROFILE_ID,
-      language: languagePreference === 'system' ? null : languagePreference,
-      followsSystemLanguage: languagePreference === 'system',
-      theme: themePreference,
-      notificationsEnabled,
-      keepAwakeEnabled,
-      settings: {},
-      updatedAt: Date.now(),
-    })
+    void getRepositories()
+      .settings.save({
+        userId: DEFAULT_LOCAL_PROFILE_ID,
+        language: languagePreference === 'system' ? null : languagePreference,
+        followsSystemLanguage: languagePreference === 'system',
+        theme: themePreference,
+        notificationsEnabled,
+        keepAwakeEnabled,
+        settings: {},
+        updatedAt: Date.now(),
+      })
+      .catch((error: unknown) => {
+        console.warn('[Fookus settings] SQLite persistence failed', error)
+      })
   }, [
     isReady,
     keepAwakeEnabled,
@@ -101,6 +143,11 @@ export const AppProvider = ({ children }: PropsWithChildren) => {
         <Text style={styles.errorText}>
           {i18n.t('database', { ns: 'errors' })}
         </Text>
+        {__DEV__ ? (
+          <Text selectable style={styles.debugText}>
+            {bootstrapError.message}
+          </Text>
+        ) : null}
         <Pressable
           accessibilityRole="button"
           onPress={() => void bootstrap()}
@@ -143,6 +190,14 @@ const styles = StyleSheet.create({
   errorText: {
     color: '#0F172A',
     fontSize: 16,
+    textAlign: 'center',
+  },
+  debugText: {
+    color: '#475569',
+    fontFamily: 'monospace',
+    fontSize: 12,
+    lineHeight: 18,
+    maxWidth: 520,
     textAlign: 'center',
   },
   retryButton: {

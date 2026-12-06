@@ -171,6 +171,7 @@ See [architecture documentation](./docs/architecture.md) for data flow and state
 - [Local database](./docs/database.md)
 - [Internationalization](./docs/internationalization.md)
 - [Monetization boundaries](./docs/monetization.md)
+- [External services setup](./docs/external-services-setup.md)
 - [Product roadmap](./docs/roadmap.md)
 
 ## Security and privacy
