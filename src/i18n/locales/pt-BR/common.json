@@ -1,0 +1,39 @@
+{
+  "appName": "Fookus",
+  "tagline": "Seu foco. Seu tempo. Seu controle.",
+  "actions": {
+    "back": "Voltar",
+    "cancel": "Cancelar",
+    "close": "Fechar",
+    "confirm": "Confirmar",
+    "continue": "Continuar",
+    "delete": "Excluir",
+    "done": "Concluir",
+    "finish": "Finalizar",
+    "pause": "Pausar",
+    "reset": "Reiniciar",
+    "resume": "Retomar",
+    "retry": "Tentar novamente",
+    "save": "Salvar",
+    "skip": "Pular",
+    "start": "Começar"
+  },
+  "states": {
+    "empty": "Ainda não há nada aqui",
+    "loading": "Carregando…",
+    "offline": "Você está offline"
+  },
+  "units": {
+    "hour_one": "{{count}} hora",
+    "hour_other": "{{count}} horas",
+    "minute_one": "{{count}} minuto",
+    "minute_other": "{{count}} minutos",
+    "session_one": "{{count}} sessão",
+    "session_other": "{{count}} sessões"
+  },
+  "accessibility": {
+    "close": "Fechar",
+    "openSettings": "Abrir configurações",
+    "tab": "Aba {{name}}"
+  }
+}

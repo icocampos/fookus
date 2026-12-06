@@ -1,0 +1,42 @@
+{
+  "title": "Ajustes",
+  "language": {
+    "title": "Idioma",
+    "description": "Elige el idioma que se usará en todo Fookus.",
+    "system": "Usar el idioma del dispositivo",
+    "systemDescription": "Seguir automáticamente los ajustes del dispositivo.",
+    "english": "Inglés",
+    "spanish": "Español",
+    "portugueseBrazil": "Portugués (Brasil)",
+    "italian": "Italiano",
+    "german": "Alemán",
+    "selected": "Idioma seleccionado: {{language}}"
+  },
+  "appearance": {
+    "title": "Apariencia",
+    "description": "Elige el aspecto que te ayude a concentrarte.",
+    "system": "Sistema",
+    "light": "Claro",
+    "dark": "Oscuro",
+    "selected": "Apariencia seleccionada: {{theme}}"
+  },
+  "notifications": {
+    "title": "Notificaciones",
+    "sessionUpdates": "Avisos de la sesión",
+    "sessionUpdatesDescription": "Recibe un aviso cuando termine una fase de concentración o un descanso.",
+    "permissionRequired": "Se necesita permiso para enviar avisos mientras Fookus está en segundo plano.",
+    "openDeviceSettings": "Abrir los ajustes del dispositivo"
+  },
+  "focus": {
+    "title": "Ajustes de concentración",
+    "pomodoro": "Pomodoro",
+    "focusDuration": "Duración de la concentración",
+    "shortBreak": "Descanso corto",
+    "longBreak": "Descanso largo",
+    "longBreakAfter": "Descanso largo después de",
+    "cycles_one": "{{count}} ciclo",
+    "cycles_other": "{{count}} ciclos",
+    "automaticTransitions": "Transiciones automáticas",
+    "automaticTransitionsDescription": "Iniciar la siguiente fase cuando termine la actual."
+  }
+}

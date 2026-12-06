@@ -1,0 +1,62 @@
+{
+  "title": "Ready to focus?",
+  "subtitle": "Choose a mode and make this time yours.",
+  "mode": {
+    "label": "Focus mode",
+    "pomodoro": "Pomodoro",
+    "free": "Free focus",
+    "deep": "Deep focus",
+    "pomodoroDescription": "Focused intervals with restorative breaks",
+    "freeDescription": "An open-ended timer for your flow",
+    "deepDescription": "A stricter session with fewer interruptions"
+  },
+  "phase": {
+    "focus": "Focus",
+    "shortBreak": "Short break",
+    "longBreak": "Long break"
+  },
+  "timer": {
+    "remaining": "Time remaining",
+    "elapsed": "Time focused",
+    "target": "Target duration",
+    "noTarget": "No target",
+    "adjustDuration": "Adjust session duration",
+    "increaseDuration": "Increase duration",
+    "decreaseDuration": "Decrease duration"
+  },
+  "progress": {
+    "daily": "Daily progress",
+    "dailyValue": "{{completed}} of {{goal}} minutes",
+    "cycles": "Pomodoro cycles",
+    "cyclesValue": "{{completed}} of {{total}} cycles"
+  },
+  "ambientSound": {
+    "label": "Ambient sound",
+    "off": "Off",
+    "comingSoon": "Ambient sounds are coming soon"
+  },
+  "active": {
+    "focusMessage": "Stay with this moment.",
+    "breakMessage": "Breathe. Your next focus block will begin soon.",
+    "keepAwake": "Keep screen awake",
+    "endTitle": "End this session?",
+    "endMessage": "Your focused time so far will be saved.",
+    "resetTitle": "Reset the timer?",
+    "resetMessage": "Current progress for this session will be cleared.",
+    "skipBreak": "Skip break"
+  },
+  "completion": {
+    "title": "Focus session complete",
+    "message": "You protected {{minutes}} minutes for what matters.",
+    "focusTime": "Focus time",
+    "breakTime": "Break time",
+    "startAnother": "Start another session"
+  },
+  "deepFocus": {
+    "noticeTitle": "Before you begin",
+    "notice": "Deep focus has no regular pause. You can always use the emergency exit to regain control of your device.",
+    "emergencyExit": "Emergency exit",
+    "exitTitle": "End deep focus early?",
+    "exitMessage": "Use this when you need immediate access to your device. Your focused time will still be saved."
+  }
+}

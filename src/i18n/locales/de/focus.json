@@ -1,0 +1,62 @@
+{
+  "title": "Bereit, dich zu konzentrieren?",
+  "subtitle": "Wähle einen Modus und nutze diese Zeit für dich.",
+  "mode": {
+    "label": "Fokusmodus",
+    "pomodoro": "Pomodoro",
+    "free": "Freier Fokus",
+    "deep": "Tiefer Fokus",
+    "pomodoroDescription": "Konzentrierte Intervalle mit erholsamen Pausen",
+    "freeDescription": "Ein offener Timer für deinen eigenen Rhythmus",
+    "deepDescription": "Eine strengere Sitzung mit weniger Unterbrechungen"
+  },
+  "phase": {
+    "focus": "Fokus",
+    "shortBreak": "Kurze Pause",
+    "longBreak": "Lange Pause"
+  },
+  "timer": {
+    "remaining": "Verbleibende Zeit",
+    "elapsed": "Fokuszeit",
+    "target": "Zieldauer",
+    "noTarget": "Kein Ziel",
+    "adjustDuration": "Sitzungsdauer anpassen",
+    "increaseDuration": "Dauer erhöhen",
+    "decreaseDuration": "Dauer verringern"
+  },
+  "progress": {
+    "daily": "Tagesfortschritt",
+    "dailyValue": "{{completed}} von {{goal}} Minuten",
+    "cycles": "Pomodoro-Zyklen",
+    "cyclesValue": "{{completed}} von {{total}} Zyklen"
+  },
+  "ambientSound": {
+    "label": "Umgebungsgeräusch",
+    "off": "Aus",
+    "comingSoon": "Umgebungsgeräusche sind bald verfügbar"
+  },
+  "active": {
+    "focusMessage": "Bleib ganz bei diesem Moment.",
+    "breakMessage": "Atme durch. Dein nächster Fokusblock beginnt bald.",
+    "keepAwake": "Bildschirm eingeschaltet lassen",
+    "endTitle": "Diese Sitzung beenden?",
+    "endMessage": "Deine bisherige Fokuszeit wird gespeichert.",
+    "resetTitle": "Timer zurücksetzen?",
+    "resetMessage": "Der aktuelle Fortschritt dieser Sitzung wird gelöscht.",
+    "skipBreak": "Pause überspringen"
+  },
+  "completion": {
+    "title": "Fokussitzung abgeschlossen",
+    "message": "Du hast {{minutes}} Minuten für das reserviert, was zählt.",
+    "focusTime": "Fokuszeit",
+    "breakTime": "Pausenzeit",
+    "startAnother": "Weitere Sitzung starten"
+  },
+  "deepFocus": {
+    "noticeTitle": "Bevor du beginnst",
+    "notice": "Der tiefe Fokus hat keine normale Pausenfunktion. Über den Notausstieg kannst du jederzeit die Kontrolle über dein Gerät zurückerlangen.",
+    "emergencyExit": "Notausstieg",
+    "exitTitle": "Tiefen Fokus vorzeitig beenden?",
+    "exitMessage": "Nutze diese Option, wenn du sofort auf dein Gerät zugreifen musst. Deine Fokuszeit wird trotzdem gespeichert."
+  }
+}

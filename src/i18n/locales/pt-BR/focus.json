@@ -1,0 +1,62 @@
+{
+  "title": "Pronto para focar?",
+  "subtitle": "Escolha um modo e faça deste tempo o seu momento.",
+  "mode": {
+    "label": "Modo de foco",
+    "pomodoro": "Pomodoro",
+    "free": "Foco livre",
+    "deep": "Foco profundo",
+    "pomodoroDescription": "Intervalos de foco com pausas restauradoras",
+    "freeDescription": "Um cronômetro sem limite para manter seu fluxo",
+    "deepDescription": "Uma sessão mais rigorosa e com menos interrupções"
+  },
+  "phase": {
+    "focus": "Foco",
+    "shortBreak": "Pausa curta",
+    "longBreak": "Pausa longa"
+  },
+  "timer": {
+    "remaining": "Tempo restante",
+    "elapsed": "Tempo de foco",
+    "target": "Duração desejada",
+    "noTarget": "Sem meta",
+    "adjustDuration": "Ajustar duração da sessão",
+    "increaseDuration": "Aumentar duração",
+    "decreaseDuration": "Diminuir duração"
+  },
+  "progress": {
+    "daily": "Progresso diário",
+    "dailyValue": "{{completed}} de {{goal}} minutos",
+    "cycles": "Ciclos Pomodoro",
+    "cyclesValue": "{{completed}} de {{total}} ciclos"
+  },
+  "ambientSound": {
+    "label": "Som ambiente",
+    "off": "Desativado",
+    "comingSoon": "Os sons ambientes estarão disponíveis em breve"
+  },
+  "active": {
+    "focusMessage": "Permaneça neste momento.",
+    "breakMessage": "Respire. Seu próximo bloco de foco começará em breve.",
+    "keepAwake": "Manter a tela ligada",
+    "endTitle": "Finalizar esta sessão?",
+    "endMessage": "O tempo focado até agora será salvo.",
+    "resetTitle": "Reiniciar o cronômetro?",
+    "resetMessage": "O progresso atual desta sessão será apagado.",
+    "skipBreak": "Pular pausa"
+  },
+  "completion": {
+    "title": "Sessão de foco concluída",
+    "message": "Você reservou {{minutes}} minutos para o que importa.",
+    "focusTime": "Tempo de foco",
+    "breakTime": "Tempo de pausa",
+    "startAnother": "Iniciar outra sessão"
+  },
+  "deepFocus": {
+    "noticeTitle": "Antes de começar",
+    "notice": "O foco profundo não tem uma pausa comum. Você sempre pode usar a saída de emergência para retomar o controle do dispositivo.",
+    "emergencyExit": "Saída de emergência",
+    "exitTitle": "Encerrar o foco profundo antes do fim?",
+    "exitMessage": "Use esta opção quando precisar acessar o dispositivo imediatamente. Seu tempo de foco ainda será salvo."
+  }
+}

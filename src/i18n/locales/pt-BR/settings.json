@@ -1,0 +1,42 @@
+{
+  "title": "Configurações",
+  "language": {
+    "title": "Idioma",
+    "description": "Escolha o idioma usado em todo o Fookus.",
+    "system": "Usar o idioma do dispositivo",
+    "systemDescription": "Seguir automaticamente as configurações do dispositivo.",
+    "english": "Inglês",
+    "spanish": "Espanhol",
+    "portugueseBrazil": "Português (Brasil)",
+    "italian": "Italiano",
+    "german": "Alemão",
+    "selected": "Idioma selecionado: {{language}}"
+  },
+  "appearance": {
+    "title": "Aparência",
+    "description": "Escolha o visual que ajuda você a focar.",
+    "system": "Sistema",
+    "light": "Claro",
+    "dark": "Escuro",
+    "selected": "Aparência selecionada: {{theme}}"
+  },
+  "notifications": {
+    "title": "Notificações",
+    "sessionUpdates": "Atualizações da sessão",
+    "sessionUpdatesDescription": "Receba um aviso quando uma fase de foco ou pausa terminar.",
+    "permissionRequired": "A permissão de notificações é necessária para alertas enquanto o Fookus estiver em segundo plano.",
+    "openDeviceSettings": "Abrir configurações do dispositivo"
+  },
+  "focus": {
+    "title": "Configurações de foco",
+    "pomodoro": "Pomodoro",
+    "focusDuration": "Duração do foco",
+    "shortBreak": "Pausa curta",
+    "longBreak": "Pausa longa",
+    "longBreakAfter": "Pausa longa depois de",
+    "cycles_one": "{{count}} ciclo",
+    "cycles_other": "{{count}} ciclos",
+    "automaticTransitions": "Transições automáticas",
+    "automaticTransitionsDescription": "Iniciar a próxima fase quando a atual terminar."
+  }
+}

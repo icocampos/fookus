@@ -1,0 +1,11 @@
+{
+  "focusCompleteTitle": "Concentrazione completata",
+  "focusCompleteBody": "Ottimo lavoro. Hai completato la fase di concentrazione di {{minutes}} minuti.",
+  "shortBreakCompleteTitle": "Pausa breve completata",
+  "shortBreakCompleteBody": "Pronto per un altro momento di concentrazione?",
+  "longBreakCompleteTitle": "Pausa lunga completata",
+  "longBreakCompleteBody": "Hai recuperato le energie. La prossima fase è pronta.",
+  "freeTargetReachedTitle": "Obiettivo raggiunto",
+  "freeTargetReachedBody": "Hai raggiunto l'obiettivo di {{minutes}} minuti di concentrazione libera.",
+  "permissionDenied": "Le notifiche sono disattivate. Il timer continuerà a funzionare quando tornerai in Fookus."
+}

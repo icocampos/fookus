@@ -1,0 +1,62 @@
+{
+  "title": "¿Listo para concentrarte?",
+  "subtitle": "Elige un modo y haz tuyo este momento.",
+  "mode": {
+    "label": "Modo de concentración",
+    "pomodoro": "Pomodoro",
+    "free": "Concentración libre",
+    "deep": "Concentración profunda",
+    "pomodoroDescription": "Intervalos de concentración con descansos reparadores",
+    "freeDescription": "Un temporizador sin límite para mantener tu ritmo",
+    "deepDescription": "Una sesión más estricta con menos interrupciones"
+  },
+  "phase": {
+    "focus": "Concentración",
+    "shortBreak": "Descanso corto",
+    "longBreak": "Descanso largo"
+  },
+  "timer": {
+    "remaining": "Tiempo restante",
+    "elapsed": "Tiempo de concentración",
+    "target": "Duración objetivo",
+    "noTarget": "Sin objetivo",
+    "adjustDuration": "Ajustar la duración de la sesión",
+    "increaseDuration": "Aumentar la duración",
+    "decreaseDuration": "Reducir la duración"
+  },
+  "progress": {
+    "daily": "Progreso diario",
+    "dailyValue": "{{completed}} de {{goal}} minutos",
+    "cycles": "Ciclos Pomodoro",
+    "cyclesValue": "{{completed}} de {{total}} ciclos"
+  },
+  "ambientSound": {
+    "label": "Sonido ambiental",
+    "off": "Desactivado",
+    "comingSoon": "Los sonidos ambientales estarán disponibles pronto"
+  },
+  "active": {
+    "focusMessage": "Mantente en este momento.",
+    "breakMessage": "Respira. Tu próximo bloque de concentración comenzará pronto.",
+    "keepAwake": "Mantener la pantalla encendida",
+    "endTitle": "¿Finalizar esta sesión?",
+    "endMessage": "Se guardará el tiempo que llevas concentrado.",
+    "resetTitle": "¿Reiniciar el temporizador?",
+    "resetMessage": "Se borrará el progreso actual de esta sesión.",
+    "skipBreak": "Omitir descanso"
+  },
+  "completion": {
+    "title": "Sesión de concentración completada",
+    "message": "Has reservado {{minutes}} minutos para lo que importa.",
+    "focusTime": "Tiempo de concentración",
+    "breakTime": "Tiempo de descanso",
+    "startAnother": "Iniciar otra sesión"
+  },
+  "deepFocus": {
+    "noticeTitle": "Antes de empezar",
+    "notice": "La concentración profunda no tiene una pausa normal. Siempre puedes usar la salida de emergencia para recuperar el control de tu dispositivo.",
+    "emergencyExit": "Salida de emergencia",
+    "exitTitle": "¿Finalizar antes la concentración profunda?",
+    "exitMessage": "Úsala si necesitas acceder de inmediato a tu dispositivo. Tu tiempo de concentración se guardará igualmente."
+  }
+}

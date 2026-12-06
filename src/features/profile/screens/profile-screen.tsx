@@ -1,0 +1,346 @@
+import { router } from 'expo-router'
+import {
+  Bell,
+  ChevronRight,
+  CircleUserRound,
+  FileText,
+  Languages,
+  LogOut,
+  RotateCcw,
+  ShieldCheck,
+  Sparkles,
+  SunMoon,
+  Timer,
+  Trash2,
+} from 'lucide-react-native'
+import { useTranslation } from 'react-i18next'
+import { Pressable, StyleSheet, View } from 'react-native'
+
+import { Screen } from '@/components/layout/screen'
+import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
+import { Typography } from '@/components/ui/typography'
+import { useTheme } from '@/theme'
+
+import type { ReactNode } from 'react'
+
+interface ProfileRowProps {
+  readonly icon: ReactNode
+  readonly label: string
+  readonly onPress?: () => void
+  readonly disabled?: boolean
+  readonly danger?: boolean
+  readonly last?: boolean
+}
+
+function ProfileRow({
+  icon,
+  label,
+  onPress,
+  disabled = false,
+  danger = false,
+  last = false,
+}: ProfileRowProps) {
+  const { theme } = useTheme()
+
+  return (
+    <Pressable
+      accessibilityLabel={label}
+      accessibilityRole="button"
+      accessibilityState={{ disabled }}
+      disabled={disabled}
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.row,
+        !last && {
+          borderBottomColor: theme.colors.border,
+          borderBottomWidth: StyleSheet.hairlineWidth,
+        },
+        disabled && styles.disabled,
+        pressed &&
+          !disabled && {
+            backgroundColor: theme.colors.surfaceSubtle,
+          },
+      ]}
+    >
+      <View
+        style={[
+          styles.rowIcon,
+          {
+            backgroundColor: danger
+              ? theme.colors.errorSubtle
+              : theme.colors.surfaceSubtle,
+            borderRadius: theme.radii.sm,
+          },
+        ]}
+      >
+        {icon}
+      </View>
+      <Typography
+        color={danger ? 'error' : 'textPrimary'}
+        numberOfLines={2}
+        style={styles.rowLabel}
+        variant="bodyLarge"
+      >
+        {label}
+      </Typography>
+      {!disabled ? (
+        <ChevronRight
+          accessibilityElementsHidden
+          color={theme.colors.textMuted}
+          importantForAccessibility="no"
+          size={20}
+          strokeWidth={1.8}
+        />
+      ) : null}
+    </Pressable>
+  )
+}
+
+export function ProfileScreen() {
+  const { t } = useTranslation('profile')
+  const { theme } = useTheme()
+  const iconColor = theme.colors.textSecondary
+
+  return (
+    <Screen
+      contentContainerStyle={styles.content}
+      edges={['top', 'right', 'left']}
+      scroll
+      testID="profile-screen"
+    >
+      <View style={styles.header}>
+        <Typography variant="titleLarge">{t('title')}</Typography>
+      </View>
+
+      <Card elevation="subtle" style={styles.identityCard}>
+        <View
+          style={[
+            styles.avatar,
+            {
+              backgroundColor: theme.colors.primarySubtle,
+              borderRadius: theme.radii.full,
+            },
+          ]}
+        >
+          <CircleUserRound
+            accessibilityElementsHidden
+            color={theme.colors.primary}
+            importantForAccessibility="no"
+            size={34}
+            strokeWidth={1.7}
+          />
+        </View>
+        <View style={styles.identityCopy}>
+          <Typography variant="heading">{t('guestName')}</Typography>
+          <Typography color="textSecondary" variant="body">
+            {t('guestDescription')}
+          </Typography>
+        </View>
+      </Card>
+
+      <View style={styles.section}>
+        <Typography color="textSecondary" variant="label">
+          {t('subscription.title')}
+        </Typography>
+        <Card style={styles.planCard}>
+          <View style={styles.planHeading}>
+            <View
+              style={[
+                styles.planIcon,
+                {
+                  backgroundColor: theme.colors.primarySubtle,
+                  borderRadius: theme.radii.md,
+                },
+              ]}
+            >
+              <Sparkles
+                accessibilityElementsHidden
+                color={theme.colors.primary}
+                importantForAccessibility="no"
+                size={23}
+                strokeWidth={1.9}
+              />
+            </View>
+            <View style={styles.planCopy}>
+              <Typography variant="heading">
+                {t('subscription.free')}
+              </Typography>
+              <Typography color="textSecondary" variant="body">
+                {t('phaseOneNotice')}
+              </Typography>
+            </View>
+          </View>
+          <View style={styles.planActions}>
+            <Button
+              disabled
+              fullWidth
+              label={t('subscription.manage')}
+              size="compact"
+              variant="secondary"
+            />
+            <Button
+              disabled
+              fullWidth
+              label={t('subscription.restore')}
+              leadingIcon={
+                <RotateCcw color={theme.colors.textMuted} size={18} />
+              }
+              size="compact"
+              variant="ghost"
+            />
+          </View>
+        </Card>
+      </View>
+
+      <View style={styles.section}>
+        <Typography color="textSecondary" variant="label">
+          {t('sections.preferences')}
+        </Typography>
+        <Card padded={false}>
+          <ProfileRow
+            icon={<Languages color={iconColor} size={21} />}
+            label={t('items.language')}
+            onPress={() => router.push('/settings/language')}
+          />
+          <ProfileRow
+            icon={<SunMoon color={iconColor} size={21} />}
+            label={t('items.appearance')}
+            onPress={() => router.push('/settings/appearance')}
+          />
+          <ProfileRow
+            icon={<Bell color={iconColor} size={21} />}
+            label={t('items.notifications')}
+            onPress={() => router.push('/settings/notifications')}
+          />
+          <ProfileRow
+            icon={<Timer color={iconColor} size={21} />}
+            label={t('items.focus')}
+            last
+            onPress={() => router.push('/settings/focus')}
+          />
+        </Card>
+      </View>
+
+      <View style={styles.section}>
+        <Typography color="textSecondary" variant="label">
+          {t('sections.account')}
+        </Typography>
+        <Card padded={false}>
+          <ProfileRow
+            disabled
+            icon={<LogOut color={theme.colors.textMuted} size={21} />}
+            label={t('items.signOut')}
+          />
+          <ProfileRow
+            danger
+            disabled
+            icon={<Trash2 color={theme.colors.error} size={21} />}
+            label={t('items.deleteAccount')}
+            last
+          />
+        </Card>
+        <Typography
+          color="textMuted"
+          style={styles.sectionNote}
+          variant="caption"
+        >
+          {t('phaseOneNotice')}
+        </Typography>
+      </View>
+
+      <View style={styles.section}>
+        <Typography color="textSecondary" variant="label">
+          {t('sections.legal')}
+        </Typography>
+        <Card padded={false}>
+          <ProfileRow
+            disabled
+            icon={<ShieldCheck color={theme.colors.textMuted} size={21} />}
+            label={t('items.privacy')}
+          />
+          <ProfileRow
+            disabled
+            icon={<FileText color={theme.colors.textMuted} size={21} />}
+            label={t('items.terms')}
+            last
+          />
+        </Card>
+      </View>
+    </Screen>
+  )
+}
+
+const styles = StyleSheet.create({
+  avatar: {
+    alignItems: 'center',
+    height: 64,
+    justifyContent: 'center',
+    width: 64,
+  },
+  content: {
+    gap: 24,
+    paddingTop: 20,
+  },
+  disabled: {
+    opacity: 0.48,
+  },
+  header: {
+    gap: 6,
+  },
+  identityCard: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 16,
+    padding: 20,
+  },
+  identityCopy: {
+    flex: 1,
+    gap: 3,
+  },
+  planActions: {
+    gap: 6,
+  },
+  planCard: {
+    gap: 18,
+    padding: 20,
+  },
+  planCopy: {
+    flex: 1,
+    gap: 4,
+  },
+  planHeading: {
+    alignItems: 'flex-start',
+    flexDirection: 'row',
+    gap: 14,
+  },
+  planIcon: {
+    alignItems: 'center',
+    height: 46,
+    justifyContent: 'center',
+    width: 46,
+  },
+  row: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 13,
+    minHeight: 64,
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+  },
+  rowIcon: {
+    alignItems: 'center',
+    height: 38,
+    justifyContent: 'center',
+    width: 38,
+  },
+  rowLabel: {
+    flex: 1,
+  },
+  section: {
+    gap: 10,
+  },
+  sectionNote: {
+    paddingHorizontal: 4,
+  },
+})

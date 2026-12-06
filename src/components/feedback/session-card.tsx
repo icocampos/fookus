@@ -1,0 +1,129 @@
+import { Pressable, StyleSheet, View } from 'react-native'
+
+import { Typography } from '@/components/ui/typography'
+import { useTheme } from '@/theme'
+
+import type { ReactNode } from 'react'
+import type { PressableProps } from 'react-native'
+
+export interface SessionCardProps extends Omit<
+  PressableProps,
+  'children' | 'accessibilityLabel'
+> {
+  readonly title: string
+  readonly durationLabel: string
+  readonly statusLabel: string
+  readonly metadataLabel?: string
+  readonly accessibilityLabel: string
+  readonly icon?: ReactNode
+  readonly trailingAccessory?: ReactNode
+  readonly className?: string
+}
+
+export function SessionCard({
+  title,
+  durationLabel,
+  statusLabel,
+  metadataLabel,
+  accessibilityLabel,
+  icon,
+  trailingAccessory,
+  disabled,
+  style,
+  className,
+  ...props
+}: SessionCardProps) {
+  const { theme } = useTheme()
+
+  return (
+    <Pressable
+      accessibilityLabel={accessibilityLabel}
+      accessibilityState={{ disabled: Boolean(disabled) }}
+      {...(props.onPress ? { accessibilityRole: 'button' as const } : {})}
+      {...(className ? { className } : {})}
+      disabled={disabled || !props.onPress}
+      style={(state) => [
+        styles.container,
+        {
+          backgroundColor: theme.colors.surface,
+          borderColor: theme.colors.border,
+          borderRadius: theme.radii.lg,
+          opacity: disabled ? 0.5 : state.pressed ? 0.76 : 1,
+        },
+        typeof style === 'function' ? style(state) : style,
+      ]}
+      {...props}
+    >
+      {icon ? (
+        <View
+          style={[
+            styles.icon,
+            {
+              backgroundColor: theme.colors.primarySubtle,
+              borderRadius: theme.radii.md,
+            },
+          ]}
+        >
+          {icon}
+        </View>
+      ) : null}
+      <View style={styles.copy}>
+        <View style={styles.titleRow}>
+          <Typography numberOfLines={1} style={styles.title} variant="label">
+            {title}
+          </Typography>
+          <Typography tabularNumbers variant="label">
+            {durationLabel}
+          </Typography>
+        </View>
+        <View style={styles.metadataRow}>
+          <Typography color="textSecondary" variant="caption">
+            {statusLabel}
+          </Typography>
+          {metadataLabel ? (
+            <Typography color="textMuted" numberOfLines={1} variant="caption">
+              {metadataLabel}
+            </Typography>
+          ) : null}
+        </View>
+      </View>
+      {trailingAccessory}
+    </Pressable>
+  )
+}
+
+const styles = StyleSheet.create({
+  container: {
+    alignItems: 'center',
+    borderWidth: 1,
+    flexDirection: 'row',
+    gap: 12,
+    minHeight: 72,
+    padding: 14,
+  },
+  copy: {
+    flex: 1,
+    gap: 6,
+  },
+  icon: {
+    alignItems: 'center',
+    height: 44,
+    justifyContent: 'center',
+    width: 44,
+  },
+  metadataRow: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 8,
+    justifyContent: 'space-between',
+  },
+  title: {
+    flex: 1,
+  },
+  titleRow: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 12,
+    justifyContent: 'space-between',
+  },
+})

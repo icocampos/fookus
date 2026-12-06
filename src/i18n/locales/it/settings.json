@@ -1,0 +1,42 @@
+{
+  "title": "Impostazioni",
+  "language": {
+    "title": "Lingua",
+    "description": "Scegli la lingua da usare in Fookus.",
+    "system": "Usa la lingua del dispositivo",
+    "systemDescription": "Segui automaticamente le impostazioni del dispositivo.",
+    "english": "Inglese",
+    "spanish": "Spagnolo",
+    "portugueseBrazil": "Portoghese (Brasile)",
+    "italian": "Italiano",
+    "german": "Tedesco",
+    "selected": "Lingua selezionata: {{language}}"
+  },
+  "appearance": {
+    "title": "Aspetto",
+    "description": "Scegli l'aspetto che ti aiuta a concentrarti.",
+    "system": "Sistema",
+    "light": "Chiaro",
+    "dark": "Scuro",
+    "selected": "Aspetto selezionato: {{theme}}"
+  },
+  "notifications": {
+    "title": "Notifiche",
+    "sessionUpdates": "Aggiornamenti della sessione",
+    "sessionUpdatesDescription": "Ricevi un avviso al termine di una fase di concentrazione o di una pausa.",
+    "permissionRequired": "È necessaria l'autorizzazione alle notifiche per gli avvisi mentre Fookus è in background.",
+    "openDeviceSettings": "Apri le impostazioni del dispositivo"
+  },
+  "focus": {
+    "title": "Impostazioni di concentrazione",
+    "pomodoro": "Pomodoro",
+    "focusDuration": "Durata della concentrazione",
+    "shortBreak": "Pausa breve",
+    "longBreak": "Pausa lunga",
+    "longBreakAfter": "Pausa lunga dopo",
+    "cycles_one": "{{count}} ciclo",
+    "cycles_other": "{{count}} cicli",
+    "automaticTransitions": "Transizioni automatiche",
+    "automaticTransitionsDescription": "Avvia la fase successiva al termine di quella attuale."
+  }
+}

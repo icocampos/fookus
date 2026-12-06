@@ -1,0 +1,39 @@
+{
+  "appName": "Fookus",
+  "tagline": "Tu concentración. Tu tiempo. Tu control.",
+  "actions": {
+    "back": "Atrás",
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "confirm": "Confirmar",
+    "continue": "Continuar",
+    "delete": "Eliminar",
+    "done": "Listo",
+    "finish": "Finalizar",
+    "pause": "Pausar",
+    "reset": "Reiniciar",
+    "resume": "Reanudar",
+    "retry": "Intentar de nuevo",
+    "save": "Guardar",
+    "skip": "Omitir",
+    "start": "Comenzar"
+  },
+  "states": {
+    "empty": "Aún no hay nada aquí",
+    "loading": "Cargando…",
+    "offline": "No tienes conexión"
+  },
+  "units": {
+    "hour_one": "{{count}} hora",
+    "hour_other": "{{count}} horas",
+    "minute_one": "{{count}} minuto",
+    "minute_other": "{{count}} minutos",
+    "session_one": "{{count}} sesión",
+    "session_other": "{{count}} sesiones"
+  },
+  "accessibility": {
+    "close": "Cerrar",
+    "openSettings": "Abrir ajustes",
+    "tab": "Pestaña {{name}}"
+  }
+}

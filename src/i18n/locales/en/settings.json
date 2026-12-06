@@ -1,0 +1,42 @@
+{
+  "title": "Settings",
+  "language": {
+    "title": "Language",
+    "description": "Choose the language used throughout Fookus.",
+    "system": "Use device language",
+    "systemDescription": "Automatically follow your device settings.",
+    "english": "English",
+    "spanish": "Spanish",
+    "portugueseBrazil": "Portuguese (Brazil)",
+    "italian": "Italian",
+    "german": "German",
+    "selected": "Selected language: {{language}}"
+  },
+  "appearance": {
+    "title": "Appearance",
+    "description": "Choose the look that helps you focus.",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark",
+    "selected": "Selected appearance: {{theme}}"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "sessionUpdates": "Session updates",
+    "sessionUpdatesDescription": "Get notified when a focus phase or break ends.",
+    "permissionRequired": "Notification permission is required for alerts while Fookus is in the background.",
+    "openDeviceSettings": "Open device settings"
+  },
+  "focus": {
+    "title": "Focus settings",
+    "pomodoro": "Pomodoro",
+    "focusDuration": "Focus duration",
+    "shortBreak": "Short break",
+    "longBreak": "Long break",
+    "longBreakAfter": "Long break after",
+    "cycles_one": "{{count}} cycle",
+    "cycles_other": "{{count}} cycles",
+    "automaticTransitions": "Automatic transitions",
+    "automaticTransitionsDescription": "Start the next phase when the current one ends."
+  }
+}

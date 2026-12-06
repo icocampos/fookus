@@ -1,0 +1,11 @@
+{
+  "focusCompleteTitle": "Concentración completada",
+  "focusCompleteBody": "Buen trabajo. Has completado tu fase de concentración de {{minutes}} minutos.",
+  "shortBreakCompleteTitle": "Descanso corto completado",
+  "shortBreakCompleteBody": "¿Listo para otro momento de concentración?",
+  "longBreakCompleteTitle": "Descanso largo completado",
+  "longBreakCompleteBody": "Ya has recargado energía. Tu próxima fase está lista.",
+  "freeTargetReachedTitle": "Objetivo alcanzado",
+  "freeTargetReachedBody": "Has alcanzado tu objetivo de concentración libre de {{minutes}} minutos.",
+  "permissionDenied": "Las notificaciones están desactivadas. El temporizador seguirá funcionando cuando vuelvas a Fookus."
+}

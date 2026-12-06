@@ -1,0 +1,12 @@
+{
+  "generic": "Qualcosa è andato storto. Riprova.",
+  "database": "Non è stato possibile caricare i dati locali.",
+  "saveSession": "Non è stato possibile salvare questa sessione.",
+  "deleteSession": "Non è stato possibile eliminare questa sessione.",
+  "recoverSession": "Non è stato possibile recuperare la sessione attiva.",
+  "notifications": "Non è stato possibile programmare la notifica.",
+  "invalidDuration": "Scegli una durata maggiore di zero.",
+  "unsupportedFeature": "Questa funzione non è disponibile su questo dispositivo.",
+  "permissionDenied": "L'autorizzazione non è stata concessa.",
+  "offline": "Questa azione non è disponibile offline."
+}

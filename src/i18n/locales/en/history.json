@@ -1,0 +1,27 @@
+{
+  "title": "History",
+  "subtitle": "Every session is a promise you kept to yourself.",
+  "today": "Today",
+  "yesterday": "Yesterday",
+  "filters": {
+    "title": "Filter sessions",
+    "all": "All",
+    "completed": "Completed",
+    "cancelled": "Ended early",
+    "clear": "Clear filters"
+  },
+  "session": {
+    "duration": "{{minutes}} min",
+    "category": "Category",
+    "uncategorized": "Uncategorized",
+    "startedAt": "Started at {{time}}",
+    "status": {
+      "completed": "Completed",
+      "cancelled": "Ended early"
+    }
+  },
+  "deleteTitle": "Delete this session?",
+  "deleteMessage": "This action cannot be undone and your statistics will be updated.",
+  "emptyTitle": "No sessions yet",
+  "emptyMessage": "Your completed focus sessions will appear here."
+}

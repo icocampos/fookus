@@ -1,0 +1,42 @@
+{
+  "title": "Einstellungen",
+  "language": {
+    "title": "Sprache",
+    "description": "Wähle die Sprache aus, die Fookus verwenden soll.",
+    "system": "Gerätesprache verwenden",
+    "systemDescription": "Automatisch den Geräteeinstellungen folgen.",
+    "english": "Englisch",
+    "spanish": "Spanisch",
+    "portugueseBrazil": "Portugiesisch (Brasilien)",
+    "italian": "Italienisch",
+    "german": "Deutsch",
+    "selected": "Ausgewählte Sprache: {{language}}"
+  },
+  "appearance": {
+    "title": "Darstellung",
+    "description": "Wähle die Darstellung, die dir beim Fokussieren hilft.",
+    "system": "System",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "selected": "Ausgewählte Darstellung: {{theme}}"
+  },
+  "notifications": {
+    "title": "Benachrichtigungen",
+    "sessionUpdates": "Sitzungsbenachrichtigungen",
+    "sessionUpdatesDescription": "Erhalte eine Benachrichtigung, wenn eine Fokusphase oder Pause endet.",
+    "permissionRequired": "Für Hinweise im Hintergrund benötigt Fookus die Berechtigung für Benachrichtigungen.",
+    "openDeviceSettings": "Geräteeinstellungen öffnen"
+  },
+  "focus": {
+    "title": "Fokuseinstellungen",
+    "pomodoro": "Pomodoro",
+    "focusDuration": "Fokusdauer",
+    "shortBreak": "Kurze Pause",
+    "longBreak": "Lange Pause",
+    "longBreakAfter": "Lange Pause nach",
+    "cycles_one": "{{count}} Zyklus",
+    "cycles_other": "{{count}} Zyklen",
+    "automaticTransitions": "Automatische Übergänge",
+    "automaticTransitionsDescription": "Die nächste Phase nach Ende der aktuellen Phase automatisch starten."
+  }
+}

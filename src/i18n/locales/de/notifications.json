@@ -1,0 +1,11 @@
+{
+  "focusCompleteTitle": "Fokus abgeschlossen",
+  "focusCompleteBody": "Gut gemacht. Deine {{minutes}}-minütige Fokusphase ist abgeschlossen.",
+  "shortBreakCompleteTitle": "Kurze Pause beendet",
+  "shortBreakCompleteBody": "Bereit für einen weiteren fokussierten Moment?",
+  "longBreakCompleteTitle": "Lange Pause beendet",
+  "longBreakCompleteBody": "Du hast neue Energie. Deine nächste Fokusphase ist bereit.",
+  "freeTargetReachedTitle": "Ziel erreicht",
+  "freeTargetReachedBody": "Du hast dein Ziel von {{minutes}} Minuten im freien Fokus erreicht.",
+  "permissionDenied": "Benachrichtigungen sind deaktiviert. Der Timer funktioniert weiter, sobald du zu Fookus zurückkehrst."
+}

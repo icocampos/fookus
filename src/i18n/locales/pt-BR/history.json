@@ -1,0 +1,27 @@
+{
+  "title": "Histórico",
+  "subtitle": "Cada sessão é uma promessa que você cumpriu consigo.",
+  "today": "Hoje",
+  "yesterday": "Ontem",
+  "filters": {
+    "title": "Filtrar sessões",
+    "all": "Todas",
+    "completed": "Concluídas",
+    "cancelled": "Encerradas antes",
+    "clear": "Limpar filtros"
+  },
+  "session": {
+    "duration": "{{minutes}} min",
+    "category": "Categoria",
+    "uncategorized": "Sem categoria",
+    "startedAt": "Início às {{time}}",
+    "status": {
+      "completed": "Concluída",
+      "cancelled": "Encerrada antes"
+    }
+  },
+  "deleteTitle": "Excluir esta sessão?",
+  "deleteMessage": "Esta ação não pode ser desfeita e suas estatísticas serão atualizadas.",
+  "emptyTitle": "Nenhuma sessão ainda",
+  "emptyMessage": "Suas sessões de foco concluídas aparecerão aqui."
+}

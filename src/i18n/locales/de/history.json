@@ -1,0 +1,27 @@
+{
+  "title": "Verlauf",
+  "subtitle": "Jede Sitzung ist ein Versprechen, das du dir selbst gehalten hast.",
+  "today": "Heute",
+  "yesterday": "Gestern",
+  "filters": {
+    "title": "Sitzungen filtern",
+    "all": "Alle",
+    "completed": "Abgeschlossen",
+    "cancelled": "Vorzeitig beendet",
+    "clear": "Filter löschen"
+  },
+  "session": {
+    "duration": "{{minutes}} Min.",
+    "category": "Kategorie",
+    "uncategorized": "Ohne Kategorie",
+    "startedAt": "Beginn um {{time}} Uhr",
+    "status": {
+      "completed": "Abgeschlossen",
+      "cancelled": "Vorzeitig beendet"
+    }
+  },
+  "deleteTitle": "Diese Sitzung löschen?",
+  "deleteMessage": "Diese Aktion kann nicht rückgängig gemacht werden und deine Statistiken werden aktualisiert.",
+  "emptyTitle": "Noch keine Sitzungen",
+  "emptyMessage": "Deine abgeschlossenen Fokussitzungen werden hier angezeigt."
+}

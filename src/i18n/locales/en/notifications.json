@@ -1,0 +1,11 @@
+{
+  "focusCompleteTitle": "Focus complete",
+  "focusCompleteBody": "Great work. Your {{minutes}}-minute focus phase is complete.",
+  "shortBreakCompleteTitle": "Short break complete",
+  "shortBreakCompleteBody": "Ready for another focused moment?",
+  "longBreakCompleteTitle": "Long break complete",
+  "longBreakCompleteBody": "You are recharged. Your next focus phase is ready.",
+  "freeTargetReachedTitle": "Target reached",
+  "freeTargetReachedBody": "You reached your {{minutes}}-minute free focus target.",
+  "permissionDenied": "Notifications are off. The timer will still work when you return to Fookus."
+}

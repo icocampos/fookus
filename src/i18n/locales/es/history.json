@@ -1,0 +1,27 @@
+{
+  "title": "Historial",
+  "subtitle": "Cada sesión es una promesa que cumpliste contigo.",
+  "today": "Hoy",
+  "yesterday": "Ayer",
+  "filters": {
+    "title": "Filtrar sesiones",
+    "all": "Todas",
+    "completed": "Completadas",
+    "cancelled": "Finalizadas antes",
+    "clear": "Borrar filtros"
+  },
+  "session": {
+    "duration": "{{minutes}} min",
+    "category": "Categoría",
+    "uncategorized": "Sin categoría",
+    "startedAt": "Inicio: {{time}}",
+    "status": {
+      "completed": "Completada",
+      "cancelled": "Finalizada antes"
+    }
+  },
+  "deleteTitle": "¿Eliminar esta sesión?",
+  "deleteMessage": "Esta acción no se puede deshacer y tus estadísticas se actualizarán.",
+  "emptyTitle": "Aún no hay sesiones",
+  "emptyMessage": "Tus sesiones de concentración completadas aparecerán aquí."
+}

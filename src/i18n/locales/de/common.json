@@ -1,0 +1,39 @@
+{
+  "appName": "Fookus",
+  "tagline": "Dein Fokus. Deine Zeit. Deine Kontrolle.",
+  "actions": {
+    "back": "Zurück",
+    "cancel": "Abbrechen",
+    "close": "Schließen",
+    "confirm": "Bestätigen",
+    "continue": "Weiter",
+    "delete": "Löschen",
+    "done": "Fertig",
+    "finish": "Beenden",
+    "pause": "Pausieren",
+    "reset": "Zurücksetzen",
+    "resume": "Fortsetzen",
+    "retry": "Erneut versuchen",
+    "save": "Speichern",
+    "skip": "Überspringen",
+    "start": "Starten"
+  },
+  "states": {
+    "empty": "Hier gibt es noch nichts",
+    "loading": "Wird geladen…",
+    "offline": "Du bist offline"
+  },
+  "units": {
+    "hour_one": "{{count}} Stunde",
+    "hour_other": "{{count}} Stunden",
+    "minute_one": "{{count}} Minute",
+    "minute_other": "{{count}} Minuten",
+    "session_one": "{{count}} Sitzung",
+    "session_other": "{{count}} Sitzungen"
+  },
+  "accessibility": {
+    "close": "Schließen",
+    "openSettings": "Einstellungen öffnen",
+    "tab": "Registerkarte {{name}}"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "title": "Estadísticas",
+  "subtitle": "Progreso construido momento a momento.",
+  "period": {
+    "today": "Hoy",
+    "week": "Esta semana",
+    "month": "Este mes"
+  },
+  "metrics": {
+    "focusTime": "Tiempo de concentración",
+    "completedSessions": "Sesiones completadas",
+    "averageSession": "Promedio por sesión",
+    "currentStreak": "Racha actual",
+    "bestStreak": "Mejor racha"
+  },
+  "weeklyActivity": "Actividad semanal",
+  "calendarHeatmap": "Calendario de concentración",
+  "goalProgress": "Progreso del objetivo",
+  "minutesValue": "{{minutes}} min",
+  "days_one": "{{count}} día",
+  "days_other": "{{count}} días",
+  "emptyTitle": "Tu historia de concentración empieza aquí",
+  "emptyMessage": "Completa una sesión para ver tu actividad y tus tendencias reales."
+}

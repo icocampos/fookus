@@ -1,0 +1,12 @@
+{
+  "generic": "Algo deu errado. Tente novamente.",
+  "database": "Não foi possível carregar seus dados locais.",
+  "saveSession": "Não foi possível salvar esta sessão.",
+  "deleteSession": "Não foi possível excluir esta sessão.",
+  "recoverSession": "Não foi possível recuperar sua sessão ativa.",
+  "notifications": "Não foi possível agendar a notificação.",
+  "invalidDuration": "Escolha uma duração maior que zero.",
+  "unsupportedFeature": "Este recurso não está disponível neste dispositivo.",
+  "permissionDenied": "A permissão não foi concedida.",
+  "offline": "Esta ação não está disponível offline."
+}

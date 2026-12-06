@@ -1,0 +1,39 @@
+{
+  "appName": "Fookus",
+  "tagline": "La tua concentrazione. Il tuo tempo. Il tuo controllo.",
+  "actions": {
+    "back": "Indietro",
+    "cancel": "Annulla",
+    "close": "Chiudi",
+    "confirm": "Conferma",
+    "continue": "Continua",
+    "delete": "Elimina",
+    "done": "Fatto",
+    "finish": "Termina",
+    "pause": "Pausa",
+    "reset": "Azzera",
+    "resume": "Riprendi",
+    "retry": "Riprova",
+    "save": "Salva",
+    "skip": "Salta",
+    "start": "Inizia"
+  },
+  "states": {
+    "empty": "Non c'è ancora nulla qui",
+    "loading": "Caricamento…",
+    "offline": "Sei offline"
+  },
+  "units": {
+    "hour_one": "{{count}} ora",
+    "hour_other": "{{count}} ore",
+    "minute_one": "{{count}} minuto",
+    "minute_other": "{{count}} minuti",
+    "session_one": "{{count}} sessione",
+    "session_other": "{{count}} sessioni"
+  },
+  "accessibility": {
+    "close": "Chiudi",
+    "openSettings": "Apri le impostazioni",
+    "tab": "Scheda {{name}}"
+  }
+}

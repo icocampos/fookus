@@ -1,0 +1,24 @@
+{
+  "title": "Statistics",
+  "subtitle": "Progress built one focused moment at a time.",
+  "period": {
+    "today": "Today",
+    "week": "This week",
+    "month": "This month"
+  },
+  "metrics": {
+    "focusTime": "Focus time",
+    "completedSessions": "Completed sessions",
+    "averageSession": "Average session",
+    "currentStreak": "Current streak",
+    "bestStreak": "Best streak"
+  },
+  "weeklyActivity": "Weekly activity",
+  "calendarHeatmap": "Focus calendar",
+  "goalProgress": "Goal progress",
+  "minutesValue": "{{minutes}} min",
+  "days_one": "{{count}} day",
+  "days_other": "{{count}} days",
+  "emptyTitle": "Your focus story starts here",
+  "emptyMessage": "Complete a session to see real activity and trends."
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Profil",
+  "guestName": "Lokales Profil",
+  "guestDescription": "Deine Fokusdaten bleiben auf diesem Gerät.",
+  "subscription": {
+    "title": "Tarif",
+    "free": "Kostenlos",
+    "pro": "Fookus Pro",
+    "manage": "Abonnement verwalten",
+    "restore": "Käufe wiederherstellen"
+  },
+  "sections": {
+    "preferences": "Einstellungen",
+    "account": "Konto",
+    "legal": "Rechtliches"
+  },
+  "items": {
+    "language": "Sprache",
+    "appearance": "Darstellung",
+    "notifications": "Benachrichtigungen",
+    "focus": "Fokuseinstellungen",
+    "privacy": "Datenschutzerklärung",
+    "terms": "Nutzungsbedingungen",
+    "signOut": "Abmelden",
+    "deleteAccount": "Konto löschen"
+  },
+  "unavailableOffline": "Für diese Kontoaktion ist eine Internetverbindung erforderlich.",
+  "phaseOneNotice": "Cloud-Konten und Abonnements werden in einer späteren Phase verfügbar sein."
+}

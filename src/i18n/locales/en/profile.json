@@ -1,0 +1,29 @@
+{
+  "title": "Profile",
+  "guestName": "Local profile",
+  "guestDescription": "Your focus data stays on this device.",
+  "subscription": {
+    "title": "Plan",
+    "free": "Free",
+    "pro": "Fookus Pro",
+    "manage": "Manage subscription",
+    "restore": "Restore purchases"
+  },
+  "sections": {
+    "preferences": "Preferences",
+    "account": "Account",
+    "legal": "Legal"
+  },
+  "items": {
+    "language": "Language",
+    "appearance": "Appearance",
+    "notifications": "Notifications",
+    "focus": "Focus settings",
+    "privacy": "Privacy policy",
+    "terms": "Terms of service",
+    "signOut": "Sign out",
+    "deleteAccount": "Delete account"
+  },
+  "unavailableOffline": "This account action requires an internet connection.",
+  "phaseOneNotice": "Cloud accounts and subscriptions will be available in a future phase."
+}

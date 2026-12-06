@@ -1,0 +1,11 @@
+{
+  "focusCompleteTitle": "Foco concluído",
+  "focusCompleteBody": "Ótimo trabalho. Sua fase de foco de {{minutes}} minutos terminou.",
+  "shortBreakCompleteTitle": "Pausa curta concluída",
+  "shortBreakCompleteBody": "Preparado para mais um momento de foco?",
+  "longBreakCompleteTitle": "Pausa longa concluída",
+  "longBreakCompleteBody": "Você recarregou as energias. Sua próxima fase de foco está pronta.",
+  "freeTargetReachedTitle": "Meta alcançada",
+  "freeTargetReachedBody": "Você alcançou sua meta de {{minutes}} minutos de foco livre.",
+  "permissionDenied": "As notificações estão desativadas. O cronômetro continuará funcionando quando você voltar ao Fookus."
+}

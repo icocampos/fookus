@@ -1,0 +1,29 @@
+{
+  "title": "Perfil",
+  "guestName": "Perfil local",
+  "guestDescription": "Seus dados de foco permanecem neste dispositivo.",
+  "subscription": {
+    "title": "Plano",
+    "free": "Grátis",
+    "pro": "Fookus Pro",
+    "manage": "Gerenciar assinatura",
+    "restore": "Restaurar compras"
+  },
+  "sections": {
+    "preferences": "Preferências",
+    "account": "Conta",
+    "legal": "Informações legais"
+  },
+  "items": {
+    "language": "Idioma",
+    "appearance": "Aparência",
+    "notifications": "Notificações",
+    "focus": "Configurações de foco",
+    "privacy": "Política de privacidade",
+    "terms": "Termos de serviço",
+    "signOut": "Sair",
+    "deleteAccount": "Excluir conta"
+  },
+  "unavailableOffline": "Esta ação da conta exige conexão com a internet.",
+  "phaseOneNotice": "Contas na nuvem e assinaturas estarão disponíveis em uma fase futura."
+}

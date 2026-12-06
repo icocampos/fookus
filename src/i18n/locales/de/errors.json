@@ -1,0 +1,12 @@
+{
+  "generic": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+  "database": "Deine lokalen Daten konnten nicht geladen werden.",
+  "saveSession": "Diese Sitzung konnte nicht gespeichert werden.",
+  "deleteSession": "Diese Sitzung konnte nicht gelöscht werden.",
+  "recoverSession": "Deine aktive Sitzung konnte nicht wiederhergestellt werden.",
+  "notifications": "Die Benachrichtigung konnte nicht geplant werden.",
+  "invalidDuration": "Wähle eine Dauer größer als null.",
+  "unsupportedFeature": "Diese Funktion ist auf diesem Gerät nicht verfügbar.",
+  "permissionDenied": "Die Berechtigung wurde nicht erteilt.",
+  "offline": "Diese Aktion ist offline nicht verfügbar."
+}

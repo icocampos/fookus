@@ -1,0 +1,27 @@
+{
+  "title": "Cronologia",
+  "subtitle": "Ogni sessione è una promessa che hai mantenuto con te stesso.",
+  "today": "Oggi",
+  "yesterday": "Ieri",
+  "filters": {
+    "title": "Filtra le sessioni",
+    "all": "Tutte",
+    "completed": "Completate",
+    "cancelled": "Terminate in anticipo",
+    "clear": "Cancella filtri"
+  },
+  "session": {
+    "duration": "{{minutes}} min",
+    "category": "Categoria",
+    "uncategorized": "Senza categoria",
+    "startedAt": "Inizio alle {{time}}",
+    "status": {
+      "completed": "Completata",
+      "cancelled": "Terminata in anticipo"
+    }
+  },
+  "deleteTitle": "Eliminare questa sessione?",
+  "deleteMessage": "Questa azione non può essere annullata e le statistiche verranno aggiornate.",
+  "emptyTitle": "Ancora nessuna sessione",
+  "emptyMessage": "Le sessioni di concentrazione completate appariranno qui."
+}

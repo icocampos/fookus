@@ -1,0 +1,12 @@
+{
+  "generic": "Something went wrong. Please try again.",
+  "database": "Your local data could not be loaded.",
+  "saveSession": "This session could not be saved.",
+  "deleteSession": "This session could not be deleted.",
+  "recoverSession": "Your active session could not be recovered.",
+  "notifications": "The notification could not be scheduled.",
+  "invalidDuration": "Choose a duration greater than zero.",
+  "unsupportedFeature": "This feature is not available on this device.",
+  "permissionDenied": "Permission was not granted.",
+  "offline": "This action is unavailable while offline."
+}
