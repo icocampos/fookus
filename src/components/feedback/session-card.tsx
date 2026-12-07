@@ -54,76 +54,90 @@ export function SessionCard({
       ]}
       {...props}
     >
-      {icon ? (
-        <View
-          style={[
-            styles.icon,
-            {
-              backgroundColor: theme.colors.primarySubtle,
-              borderRadius: theme.radii.md,
-            },
-          ]}
-        >
-          {icon}
-        </View>
-      ) : null}
-      <View style={styles.copy}>
-        <View style={styles.titleRow}>
-          <Typography numberOfLines={1} style={styles.title} variant="label">
+      <View style={styles.content}>
+        {icon ? (
+          <View
+            style={[
+              styles.icon,
+              {
+                backgroundColor: theme.colors.primarySubtle,
+                borderRadius: theme.radii.md,
+              },
+            ]}
+          >
+            {icon}
+          </View>
+        ) : null}
+        <View style={styles.copy}>
+          <Typography numberOfLines={1} variant="label">
             {title}
           </Typography>
-          <Typography tabularNumbers variant="label">
-            {durationLabel}
-          </Typography>
-        </View>
-        <View style={styles.metadataRow}>
-          <Typography color="textSecondary" variant="caption">
+          <Typography color="textSecondary" numberOfLines={1} variant="caption">
             {statusLabel}
           </Typography>
+        </View>
+        <View style={styles.aside}>
+          <View style={styles.durationActions}>
+            <Typography tabularNumbers variant="label">
+              {durationLabel}
+            </Typography>
+            {trailingAccessory ? (
+              <View style={styles.trailing}>{trailingAccessory}</View>
+            ) : null}
+          </View>
           {metadataLabel ? (
-            <Typography color="textMuted" numberOfLines={1} variant="caption">
+            <Typography
+              align="right"
+              color="textMuted"
+              numberOfLines={1}
+              variant="caption"
+            >
               {metadataLabel}
             </Typography>
           ) : null}
         </View>
       </View>
-      {trailingAccessory}
     </Pressable>
   )
 }
 
 const styles = StyleSheet.create({
   container: {
-    alignItems: 'center',
     borderWidth: 1,
+    minHeight: 96,
+    overflow: 'hidden',
+  },
+  content: {
+    alignItems: 'center',
     flexDirection: 'row',
-    gap: 12,
-    minHeight: 72,
-    padding: 14,
+    gap: 14,
+    minHeight: 96,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    width: '100%',
   },
   copy: {
     flex: 1,
-    gap: 6,
+    gap: 5,
+    minWidth: 0,
   },
   icon: {
     alignItems: 'center',
+    flexShrink: 0,
     height: 44,
     justifyContent: 'center',
     width: 44,
   },
-  metadataRow: {
+  aside: {
+    alignItems: 'flex-end',
+    flexShrink: 0,
+    gap: 4,
+    maxWidth: '46%',
+  },
+  durationActions: {
     alignItems: 'center',
     flexDirection: 'row',
-    gap: 8,
-    justifyContent: 'space-between',
+    gap: 4,
   },
-  title: {
-    flex: 1,
-  },
-  titleRow: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    gap: 12,
-    justifyContent: 'space-between',
-  },
+  trailing: { marginRight: -10 },
 })

@@ -19,10 +19,17 @@ export default function TabsLayout() {
         tabBarStyle: {
           backgroundColor: theme.colors.surface,
           borderTopColor: theme.colors.border,
+          borderTopWidth: 1,
           height: 60 + insets.bottom,
           paddingBottom: Math.max(insets.bottom, 8),
-          paddingTop: 6,
+          paddingTop: 8,
+          shadowColor: theme.colors.shadow,
+          shadowOffset: { width: 0, height: -4 },
+          shadowOpacity: theme.scheme === 'dark' ? 0.24 : 0.06,
+          shadowRadius: 12,
+          elevation: 10,
         },
+        tabBarLabelStyle: { fontSize: 11, fontWeight: '600' },
       }}
     >
       <Tabs.Screen

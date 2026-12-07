@@ -15,6 +15,8 @@ export interface ProgressRingProps {
   readonly children?: ReactNode
   readonly accessibilityLabel: string
   readonly accessibilityValueText?: string
+  readonly color?: string
+  readonly trackColor?: string
   readonly className?: string
 }
 
@@ -25,6 +27,8 @@ export function ProgressRing({
   children,
   accessibilityLabel,
   accessibilityValueText,
+  color,
+  trackColor,
   className,
 }: ProgressRingProps) {
   const { theme } = useTheme()
@@ -75,7 +79,7 @@ export function ProgressRing({
           cy={size / 2}
           fill="transparent"
           r={radius}
-          stroke={theme.colors.border}
+          stroke={trackColor ?? theme.colors.border}
           strokeWidth={strokeWidth}
         />
         <AnimatedCircle
@@ -85,7 +89,7 @@ export function ProgressRing({
           r={radius}
           rotation="-90"
           origin={`${size / 2}, ${size / 2}`}
-          stroke={theme.colors.primary}
+          stroke={color ?? theme.colors.primary}
           strokeDasharray={`${circumference} ${circumference}`}
           strokeDashoffset={dashOffset}
           strokeLinecap="round"

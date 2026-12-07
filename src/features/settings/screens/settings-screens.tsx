@@ -14,8 +14,8 @@ import { Screen } from '@/components/layout'
 import {
   Button,
   Card,
+  ChoiceList,
   IconButton,
-  SegmentedControl,
   Typography,
 } from '@/components/ui'
 import { localNotificationService } from '@/core/notifications/local-notification-service'
@@ -112,17 +112,12 @@ export function LanguageSettingsScreen() {
     <Screen scroll contentContainerStyle={styles.content}>
       <Header title={t('language.title')} />
       <Typography color="textSecondary">{t('language.description')}</Typography>
-      <View style={styles.stack}>
-        {options.map((option) => (
-          <Button
-            key={option.value}
-            fullWidth
-            label={option.label}
-            onPress={() => setPreference(option.value)}
-            variant={preference === option.value ? 'primary' : 'secondary'}
-          />
-        ))}
-      </View>
+      <ChoiceList
+        accessibilityLabel={t('language.title')}
+        onValueChange={setPreference}
+        options={options}
+        value={preference}
+      />
     </Screen>
   )
 }
@@ -137,7 +132,7 @@ export function AppearanceSettingsScreen() {
       <Typography color="textSecondary">
         {t('appearance.description')}
       </Typography>
-      <SegmentedControl<ThemePreference>
+      <ChoiceList<ThemePreference>
         accessibilityLabel={t('appearance.title')}
         onValueChange={setPreference}
         options={[

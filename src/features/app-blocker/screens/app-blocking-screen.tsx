@@ -141,14 +141,14 @@ export function AppBlockingScreen() {
             styles.statusIcon,
             {
               backgroundColor: state?.active
-                ? theme.colors.successSubtle
+                ? theme.colors.blockerSubtle
                 : theme.colors.surfaceSubtle,
               borderRadius: theme.radii.full,
             },
           ]}
         >
           {state?.active ? (
-            <ShieldCheck color={theme.colors.success} size={28} />
+            <ShieldCheck color={theme.colors.blocker} size={28} />
           ) : (
             <ShieldOff color={theme.colors.textSecondary} size={28} />
           )}

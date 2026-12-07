@@ -13,6 +13,10 @@ export interface SemanticColors {
   readonly primarySubtle: string
   readonly secondary: string
   readonly secondarySubtle: string
+  readonly break: string
+  readonly breakSubtle: string
+  readonly blocker: string
+  readonly blockerSubtle: string
   readonly textPrimary: string
   readonly textSecondary: string
   readonly textMuted: string
@@ -135,25 +139,29 @@ export const typography = {
 } as const satisfies Readonly<Record<string, TextStyle>>
 
 const lightColors: SemanticColors = {
-  background: '#F6F8FB',
+  background: '#F8FAFC',
   surface: '#FFFFFF',
   surfaceElevated: '#FFFFFF',
-  surfaceSubtle: '#E9EFF6',
-  primary: '#047857',
-  primaryPressed: '#065F46',
-  primarySubtle: '#D1FAE5',
-  secondary: '#2563EB',
-  secondarySubtle: '#DBEAFE',
+  surfaceSubtle: '#F1F5F9',
+  primary: '#2563EB',
+  primaryPressed: '#1D4ED8',
+  primarySubtle: '#DBEAFE',
+  secondary: '#4F46E5',
+  secondarySubtle: '#E0E7FF',
+  break: '#0D9488',
+  breakSubtle: '#CCFBF1',
+  blocker: '#4F46E5',
+  blockerSubtle: '#E0E7FF',
   textPrimary: '#0F172A',
   textSecondary: '#475569',
   textMuted: '#526277',
-  textOnPrimary: '#000000',
-  border: '#D5DEE9',
-  borderStrong: '#B8C5D4',
+  textOnPrimary: '#2563EB',
+  border: '#E2E8F0',
+  borderStrong: '#CBD5E1',
   error: '#DC2626',
   errorSubtle: '#FEE2E2',
-  success: '#047857',
-  successSubtle: '#D1FAE5',
+  success: '#0D9488',
+  successSubtle: '#CCFBF1',
   warning: '#B45309',
   disabled: '#94A3B8',
   overlay: 'rgba(15, 23, 42, 0.48)',
@@ -162,30 +170,34 @@ const lightColors: SemanticColors = {
 }
 
 const darkColors: SemanticColors = {
-  background: '#0B0F14',
-  surface: '#141A22',
-  surfaceElevated: '#1C2430',
-  surfaceSubtle: '#111720',
-  primary: '#059669',
-  primaryPressed: '#047857',
-  primarySubtle: '#123C31',
-  secondary: '#60A5FA',
-  secondarySubtle: '#172E4F',
-  textPrimary: '#F8FAFC',
+  background: '#0F172A',
+  surface: '#1E293B',
+  surfaceElevated: '#263449',
+  surfaceSubtle: '#172033',
+  primary: '#38BDF8',
+  primaryPressed: '#7DD3FC',
+  primarySubtle: '#082F49',
+  secondary: '#818CF8',
+  secondarySubtle: '#1E1B4B',
+  break: '#2DD4BF',
+  breakSubtle: '#042F2E',
+  blocker: '#818CF8',
+  blockerSubtle: '#1E1B4B',
+  textPrimary: '#F1F5F9',
   textSecondary: '#94A3B8',
   textMuted: '#64748B',
-  textOnPrimary: '#FFFFFF',
-  border: '#263244',
-  borderStrong: '#334155',
+  textOnPrimary: '#38BDF8',
+  border: '#334155',
+  borderStrong: '#475569',
   error: '#F87171',
   errorSubtle: '#461C24',
-  success: '#6EE7B7',
-  successSubtle: '#123C31',
+  success: '#2DD4BF',
+  successSubtle: '#042F2E',
   warning: '#FBBF24',
   disabled: '#64748B',
   overlay: 'rgba(2, 6, 23, 0.72)',
   shadow: '#000000',
-  focusRing: '#60A5FA',
+  focusRing: '#38BDF8',
 }
 
 function createShadows(

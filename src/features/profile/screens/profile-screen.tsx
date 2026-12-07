@@ -63,36 +63,38 @@ function ProfileRow({
           },
       ]}
     >
-      <View
-        style={[
-          styles.rowIcon,
-          {
-            backgroundColor: danger
-              ? theme.colors.errorSubtle
-              : theme.colors.surfaceSubtle,
-            borderRadius: theme.radii.sm,
-          },
-        ]}
-      >
-        {icon}
+      <View style={styles.rowContent}>
+        <View
+          style={[
+            styles.rowIcon,
+            {
+              backgroundColor: danger
+                ? theme.colors.errorSubtle
+                : theme.colors.surfaceSubtle,
+              borderRadius: theme.radii.sm,
+            },
+          ]}
+        >
+          {icon}
+        </View>
+        <Typography
+          color={danger ? 'error' : 'textPrimary'}
+          numberOfLines={2}
+          style={styles.rowLabel}
+          variant="bodyLarge"
+        >
+          {label}
+        </Typography>
+        {!disabled ? (
+          <ChevronRight
+            accessibilityElementsHidden
+            color={theme.colors.textMuted}
+            importantForAccessibility="no"
+            size={20}
+            strokeWidth={1.8}
+          />
+        ) : null}
       </View>
-      <Typography
-        color={danger ? 'error' : 'textPrimary'}
-        numberOfLines={2}
-        style={styles.rowLabel}
-        variant="bodyLarge"
-      >
-        {label}
-      </Typography>
-      {!disabled ? (
-        <ChevronRight
-          accessibilityElementsHidden
-          color={theme.colors.textMuted}
-          importantForAccessibility="no"
-          size={20}
-          strokeWidth={1.8}
-        />
-      ) : null}
     </Pressable>
   )
 }
@@ -321,12 +323,17 @@ const styles = StyleSheet.create({
     width: 46,
   },
   row: {
+    minHeight: 64,
+    paddingVertical: 8,
+    width: '100%',
+  },
+  rowContent: {
     alignItems: 'center',
     flexDirection: 'row',
-    gap: 13,
-    minHeight: 64,
-    paddingHorizontal: 16,
-    paddingVertical: 8,
+    gap: 14,
+    minHeight: 48,
+    paddingHorizontal: 18,
+    width: '100%',
   },
   rowIcon: {
     alignItems: 'center',
@@ -336,6 +343,7 @@ const styles = StyleSheet.create({
   },
   rowLabel: {
     flex: 1,
+    minWidth: 0,
   },
   section: {
     gap: 10,

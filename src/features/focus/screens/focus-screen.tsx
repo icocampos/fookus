@@ -1,6 +1,13 @@
 import * as Haptics from 'expo-haptics'
 import { router } from 'expo-router'
-import { Minus, Play, Plus, Settings2 } from 'lucide-react-native'
+import {
+  Infinity as InfinityIcon,
+  Minus,
+  Play,
+  Plus,
+  ShieldCheck,
+  TimerReset,
+} from 'lucide-react-native'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Alert, StyleSheet, View } from 'react-native'
@@ -11,6 +18,7 @@ import {
   Card,
   IconButton,
   ProgressRing,
+  Select,
   SegmentedControl,
   Typography,
 } from '@/components/ui'
@@ -41,17 +49,33 @@ export function FocusScreen() {
   const statisticsQuery = useFocusStatistics()
   const modes = useMemo(
     () => [
-      { value: 'pomodoro' as const, label: t('mode.pomodoro') },
-      { value: 'free' as const, label: t('mode.free') },
-      { value: 'deep-focus' as const, label: t('mode.deep') },
+      {
+        value: 'pomodoro' as const,
+        label: t('mode.pomodoro'),
+        description: t('mode.pomodoroDescription'),
+        icon: <TimerReset color={theme.colors.primary} size={23} />,
+      },
+      {
+        value: 'free' as const,
+        label: t('mode.free'),
+        description: t('mode.freeDescription'),
+        icon: <InfinityIcon color={theme.colors.primary} size={23} />,
+      },
+      {
+        value: 'deep-focus' as const,
+        label: t('mode.deep'),
+        description: t('mode.deepDescription'),
+        icon: <ShieldCheck color={theme.colors.primary} size={23} />,
+      },
     ],
-    [t],
+    [t, theme.colors.primary],
   )
   const dailyMinutes = Math.round(
     (statisticsQuery.data?.statistics.dailyFocusDurationMs ?? 0) / MINUTE_MS,
   )
   const shownDuration =
     mode === 'free' && freeTarget === 'none' ? 0 : durationMinutes * MINUTE_MS
+  const [titleBeforeBrand, titleAfterBrand = ''] = t('title').split('Fookus')
 
   const selectMode = (nextMode: FocusMode) => {
     setMode(nextMode)
@@ -115,29 +139,19 @@ export function FocusScreen() {
         />
       }
     >
-      <View style={styles.header}>
-        <View>
-          <Typography color="primary" variant="title">
+      <View style={styles.intro}>
+        <Typography variant="titleLarge">
+          {titleBeforeBrand}
+          <Typography color="primary" variant="titleLarge">
             Fookus
           </Typography>
-          <Typography color="textSecondary" variant="caption">
-            {t('tagline', { ns: 'common' })}
-          </Typography>
-        </View>
-        <IconButton
-          accessibilityLabel={t('accessibility.openSettings', { ns: 'common' })}
-          icon={<Settings2 color={theme.colors.textPrimary} size={22} />}
-          onPress={() => router.push('/settings')}
-        />
-      </View>
-
-      <View style={styles.intro}>
-        <Typography variant="titleLarge">{t('title')}</Typography>
+          {titleAfterBrand}
+        </Typography>
         <Typography color="textSecondary">{t('subtitle')}</Typography>
       </View>
 
-      <SegmentedControl
-        accessibilityLabel={t('mode.label')}
+      <Select
+        label={t('mode.label')}
         onValueChange={selectMode}
         options={modes}
         value={mode}
@@ -243,11 +257,6 @@ const styles = StyleSheet.create({
     gap: 20,
   },
   fill: { borderRadius: 999, height: 6 },
-  header: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-  },
   intro: { gap: 5 },
   progressCard: { flex: 1.2, gap: 8 },
   timerArea: { alignItems: 'center', paddingVertical: 4 },

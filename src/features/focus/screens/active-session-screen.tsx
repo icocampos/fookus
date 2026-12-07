@@ -60,6 +60,11 @@ export function ActiveSessionScreen() {
       : session.phase === 'long-break'
         ? 'phase.longBreak'
         : 'phase.focus'
+  const isBreak = session.phase !== 'focus'
+  const phaseColor = isBreak ? theme.colors.break : theme.colors.primary
+  const phaseSubtle = isBreak
+    ? theme.colors.breakSubtle
+    : theme.colors.primarySubtle
 
   const confirmFinish = () =>
     Alert.alert(t('active.endTitle'), t('active.endMessage'), [
@@ -94,9 +99,17 @@ export function ActiveSessionScreen() {
     <Screen contentContainerStyle={styles.content}>
       {keepAwakeEnabled ? <KeepAwake /> : null}
       <View style={styles.header}>
-        <Typography color="textSecondary" variant="label">
-          {t(phaseKey)}
-        </Typography>
+        <View
+          style={[
+            styles.phaseBadge,
+            { backgroundColor: phaseSubtle, borderRadius: theme.radii.full },
+          ]}
+        >
+          <View style={[styles.phaseDot, { backgroundColor: phaseColor }]} />
+          <Typography color="textPrimary" variant="label">
+            {t(phaseKey)}
+          </Typography>
+        </View>
         <Typography align="center" variant="heading">
           {session.phase === 'focus'
             ? t('active.focusMessage')
@@ -111,6 +124,8 @@ export function ActiveSessionScreen() {
           }
           progress={snapshot.progress ?? 0}
           size={300}
+          color={phaseColor}
+          trackColor={phaseSubtle}
         >
           <Typography tabularNumbers variant="timer">
             {formatTimer(shownMs)}
@@ -206,6 +221,14 @@ const styles = StyleSheet.create({
     paddingTop: 24,
   },
   header: { alignItems: 'center', gap: 10 },
+  phaseBadge: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 8,
+    paddingHorizontal: 14,
+    paddingVertical: 7,
+  },
+  phaseDot: { borderRadius: 999, height: 8, width: 8 },
   primaryActions: { alignSelf: 'stretch' },
   secondaryActions: {
     alignItems: 'center',

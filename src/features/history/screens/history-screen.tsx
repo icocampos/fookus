@@ -10,7 +10,7 @@ import {
   SessionCard,
 } from '@/components/feedback'
 import { Screen } from '@/components/layout'
-import { IconButton, SegmentedControl, Typography } from '@/components/ui'
+import { IconButton, Select, Typography } from '@/components/ui'
 import {
   useDeleteSession,
   useSessionHistory,
@@ -38,6 +38,26 @@ export function HistoryScreen() {
       ),
     [filter, query.data],
   )
+  const sessionGroups = useMemo(() => {
+    const groups: { key: string; label: string; items: typeof sessions }[] = []
+
+    for (const session of sessions) {
+      const key = new Date(session.startedAt).toDateString()
+      const current = groups.at(-1)
+
+      if (current?.key === key) {
+        current.items.push(session)
+      } else {
+        groups.push({
+          key,
+          label: formatCalendarDay(session.startedAt, language),
+          items: [session],
+        })
+      }
+    }
+
+    return groups
+  }, [language, sessions])
 
   if (query.isLoading)
     return (
@@ -77,8 +97,8 @@ export function HistoryScreen() {
         <Typography variant="titleLarge">{t('title')}</Typography>
         <Typography color="textSecondary">{t('subtitle')}</Typography>
       </View>
-      <SegmentedControl
-        accessibilityLabel={t('filters.title')}
+      <Select
+        label={t('filters.title')}
         onValueChange={setFilter}
         options={[
           { value: 'all', label: t('filters.all') },
@@ -90,50 +110,51 @@ export function HistoryScreen() {
       {sessions.length === 0 ? (
         <EmptyState description={t('emptyMessage')} title={t('emptyTitle')} />
       ) : (
-        <View style={styles.list}>
-          {sessions.map((item, index) => {
-            const previous = sessions[index - 1]
-            const day = formatCalendarDay(item.startedAt, language)
-            const showDay =
-              !previous ||
-              new Date(previous.startedAt).toDateString() !==
-                new Date(item.startedAt).toDateString()
-            const title =
-              item.mode === 'pomodoro'
-                ? t('mode.pomodoro', { ns: 'focus' })
-                : item.mode === 'free'
-                  ? t('mode.free', { ns: 'focus' })
-                  : t('mode.deep', { ns: 'focus' })
-            const duration = t('session.duration', {
-              minutes: Math.round(item.focusDurationMs / 60_000),
-            })
-            return (
-              <View key={item.id} style={styles.group}>
-                {showDay ? (
-                  <Typography color="textSecondary" variant="label">
-                    {day}
-                  </Typography>
-                ) : null}
-                <SessionCard
-                  accessibilityLabel={`${title}, ${duration}`}
-                  durationLabel={duration}
-                  icon={<Clock3 color={theme.colors.primary} size={20} />}
-                  metadataLabel={t('session.startedAt', {
-                    time: formatTime(item.startedAt, language),
-                  })}
-                  statusLabel={t(`session.status.${item.status}`)}
-                  title={title}
-                  trailingAccessory={
-                    <IconButton
-                      accessibilityLabel={t('actions.delete', { ns: 'common' })}
-                      icon={<Trash2 color={theme.colors.error} size={19} />}
-                      onPress={() => confirmDelete(item.id)}
+        <View style={styles.groups}>
+          {sessionGroups.map((group) => (
+            <View key={group.key} style={styles.group}>
+              <Typography color="textSecondary" variant="label">
+                {group.label}
+              </Typography>
+              <View style={styles.sessions}>
+                {group.items.map((item) => {
+                  const title =
+                    item.mode === 'pomodoro'
+                      ? t('mode.pomodoro', { ns: 'focus' })
+                      : item.mode === 'free'
+                        ? t('mode.free', { ns: 'focus' })
+                        : t('mode.deep', { ns: 'focus' })
+                  const duration = t('session.duration', {
+                    minutes: Math.round(item.focusDurationMs / 60_000),
+                  })
+
+                  return (
+                    <SessionCard
+                      key={item.id}
+                      accessibilityLabel={`${title}, ${duration}`}
+                      durationLabel={duration}
+                      icon={<Clock3 color={theme.colors.primary} size={20} />}
+                      metadataLabel={t('session.startedAt', {
+                        time: formatTime(item.startedAt, language),
+                      })}
+                      statusLabel={t(`session.status.${item.status}`)}
+                      title={title}
+                      trailingAccessory={
+                        <IconButton
+                          accessibilityLabel={t('actions.delete', {
+                            ns: 'common',
+                          })}
+                          icon={<Trash2 color={theme.colors.error} size={18} />}
+                          onPress={() => confirmDelete(item.id)}
+                          style={styles.deleteButton}
+                        />
+                      }
                     />
-                  }
-                />
+                  )
+                })}
               </View>
-            )
-          })}
+            </View>
+          ))}
         </View>
       )}
     </Screen>
@@ -142,7 +163,9 @@ export function HistoryScreen() {
 
 const styles = StyleSheet.create({
   content: { gap: 20, paddingBottom: 32, paddingTop: 18 },
-  group: { gap: 8 },
+  deleteButton: { height: 38, width: 38 },
+  group: { gap: 10 },
+  groups: { gap: 24 },
   header: { gap: 5 },
-  list: { gap: 14 },
+  sessions: { gap: 12 },
 })

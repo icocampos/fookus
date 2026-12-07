@@ -25,6 +25,8 @@ export type TextColor = keyof Pick<
   | 'textOnPrimary'
   | 'primary'
   | 'secondary'
+  | 'break'
+  | 'blocker'
   | 'error'
   | 'success'
   | 'warning'
