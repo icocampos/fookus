@@ -91,9 +91,9 @@ function Segment({
         styles.segment,
         {
           backgroundColor: selected
-            ? theme.colors.surfaceElevated
+            ? theme.colors.primarySubtle
             : 'transparent',
-          borderColor: selected ? theme.colors.borderStrong : 'transparent',
+          borderColor: selected ? theme.colors.primary : 'transparent',
           borderRadius: theme.radii.sm,
           opacity: disabled ? 0.45 : pressed ? 0.72 : 1,
         },
@@ -102,7 +102,7 @@ function Segment({
     >
       <Typography
         align="center"
-        color={selected ? 'textPrimary' : 'textSecondary'}
+        color={selected ? 'primary' : 'textSecondary'}
         numberOfLines={2}
         variant="label"
       >

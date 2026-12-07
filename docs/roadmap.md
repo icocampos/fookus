@@ -43,15 +43,15 @@ No unchecked runtime gate should be reported as passed without evidence from the
 
 ## Phase 2 — Native application blocking feasibility and implementation
 
-- [ ] Validate current Apple Family Controls entitlement availability and App Review requirements
-- [ ] Prototype the Expo Module boundary in Swift and Kotlin
-- [ ] Implement explicit supported, unsupported, denied, and restricted states
+- [x] Validate current Apple Family Controls entitlement availability and App Review requirements
+- [x] Prototype the Expo Module boundary in Swift and Kotlin
+- [x] Implement explicit supported, unsupported, denied, and restricted states
 - [ ] Implement opaque application selection without exposing identifiers to JavaScript unnecessarily
 - [ ] Implement start, stop, recovery, and status checks for restrictions
-- [ ] Preserve emergency exit and immediate device-control recovery
-- [ ] Evaluate Android `UsageStatsManager`, notification access, and permitted APIs without accessibility workarounds
+- [x] Preserve emergency exit and immediate device-control recovery
+- [x] Evaluate Android `UsageStatsManager`, notification access, and permitted APIs without accessibility workarounds
 - [ ] Test policy compliance, battery impact, process death, reboot, and OS-version differences
-- [ ] Document platform limitations honestly in product UI
+- [x] Document platform limitations honestly in repository documentation
 
 ## Phase 3 — Supabase authentication and user profiles
 

@@ -34,7 +34,8 @@ export function IconButton({
             ? theme.colors.primarySubtle
             : state.pressed
               ? theme.colors.surfaceSubtle
-              : 'transparent',
+              : theme.colors.surface,
+          borderColor: selected ? theme.colors.primary : theme.colors.border,
           borderRadius: theme.radii.full,
           opacity: disabled ? 0.45 : 1,
         },
@@ -50,6 +51,7 @@ export function IconButton({
 const styles = StyleSheet.create({
   button: {
     alignItems: 'center',
+    borderWidth: 1,
     height: 48,
     justifyContent: 'center',
     width: 48,

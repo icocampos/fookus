@@ -42,6 +42,8 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+modules/*/android/build/
+modules/*/ios/build/
 
 # test and local data
 coverage/

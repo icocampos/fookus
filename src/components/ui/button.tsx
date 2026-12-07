@@ -8,7 +8,7 @@ import type { ReactNode } from 'react'
 import type { PressableProps, ViewStyle } from 'react-native'
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger'
-export type ButtonSize = 'compact' | 'regular' | 'large'
+export type ButtonSize = 'compact' | 'regular' | 'large' | 'hero'
 
 export interface ButtonProps extends Omit<PressableProps, 'children'> {
   readonly label: string
@@ -47,10 +47,12 @@ export function Button({
         sizeStyles[size],
         fullWidth && styles.fullWidth,
         {
-          backgroundColor: palette.background,
+          backgroundColor: state.pressed
+            ? palette.pressedBackground
+            : palette.background,
           borderColor: palette.border,
           borderRadius: theme.radii.md,
-          opacity: isDisabled ? 0.5 : state.pressed ? 0.84 : 1,
+          opacity: isDisabled ? 0.58 : 1,
           transform: [{ scale: state.pressed && !isDisabled ? 0.985 : 1 }],
         },
         typeof style === 'function' ? style(state) : style,
@@ -65,7 +67,11 @@ export function Button({
           <Typography
             color={palette.textToken}
             numberOfLines={2}
-            style={styles.label}
+            style={[
+              styles.label,
+              size === 'hero' && styles.heroLabel,
+              { color: palette.foreground },
+            ]}
             variant="label"
           >
             {label}
@@ -84,7 +90,8 @@ function getButtonPalette(
   if (variant === 'secondary') {
     return {
       background: colors.surfaceSubtle,
-      border: colors.border,
+      pressedBackground: colors.border,
+      border: colors.borderStrong,
       foreground: colors.textPrimary,
       textToken: 'textPrimary' as const,
     }
@@ -93,6 +100,7 @@ function getButtonPalette(
   if (variant === 'ghost') {
     return {
       background: 'transparent',
+      pressedBackground: colors.primarySubtle,
       border: 'transparent',
       foreground: colors.primary,
       textToken: 'primary' as const,
@@ -102,6 +110,7 @@ function getButtonPalette(
   if (variant === 'danger') {
     return {
       background: colors.error,
+      pressedBackground: colors.error,
       border: colors.error,
       foreground: colors.textOnPrimary,
       textToken: 'textOnPrimary' as const,
@@ -110,6 +119,7 @@ function getButtonPalette(
 
   return {
     background: colors.primary,
+    pressedBackground: colors.primaryPressed,
     border: colors.primary,
     foreground: colors.textOnPrimary,
     textToken: 'textOnPrimary' as const,
@@ -133,6 +143,11 @@ const styles = StyleSheet.create({
   fullWidth: {
     alignSelf: 'stretch',
   },
+  heroLabel: {
+    fontSize: 18,
+    fontWeight: '700',
+    lineHeight: 24,
+  },
   label: {
     flexShrink: 1,
     textAlign: 'center',
@@ -154,5 +169,10 @@ const sizeStyles: Readonly<Record<ButtonSize, ViewStyle>> = {
     minHeight: 56,
     paddingHorizontal: 24,
     paddingVertical: 14,
+  },
+  hero: {
+    minHeight: 64,
+    paddingHorizontal: 28,
+    paddingVertical: 16,
   },
 }

@@ -170,6 +170,10 @@ export function NotificationSettingsScreen() {
         <Switch
           accessibilityLabel={t('notifications.sessionUpdates')}
           onValueChange={(value) => void change(value)}
+          trackColor={{
+            false: theme.colors.borderStrong,
+            true: theme.colors.primarySubtle,
+          }}
           thumbColor={enabled ? theme.colors.primary : theme.colors.textMuted}
           value={enabled}
         />
@@ -203,6 +207,10 @@ export function FocusSettingsScreen() {
         <Switch
           accessibilityLabel={t('active.keepAwake', { ns: 'focus' })}
           onValueChange={setEnabled}
+          trackColor={{
+            false: theme.colors.borderStrong,
+            true: theme.colors.primarySubtle,
+          }}
           thumbColor={enabled ? theme.colors.primary : theme.colors.textMuted}
           value={enabled}
         />

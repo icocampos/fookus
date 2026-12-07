@@ -5,3 +5,5 @@ drizzle
 node_modules
 package-lock.json
 assets
+modules/*/android/build
+modules/*/ios/build

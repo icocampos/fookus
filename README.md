@@ -172,6 +172,7 @@ See [architecture documentation](./docs/architecture.md) for data flow and state
 - [Internationalization](./docs/internationalization.md)
 - [Monetization boundaries](./docs/monetization.md)
 - [External services setup](./docs/external-services-setup.md)
+- [Native app-blocking feasibility](./docs/native-app-blocking.md)
 - [Product roadmap](./docs/roadmap.md)
 
 ## Security and privacy

@@ -1,12 +1,14 @@
 import { Tabs } from 'expo-router'
 import { BarChart3, Clock3, History, UserRound } from 'lucide-react-native'
 import { useTranslation } from 'react-i18next'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { useTheme } from '@/theme'
 
 export default function TabsLayout() {
   const { t } = useTranslation('navigation')
   const { theme } = useTheme()
+  const insets = useSafeAreaInsets()
 
   return (
     <Tabs
@@ -17,8 +19,8 @@ export default function TabsLayout() {
         tabBarStyle: {
           backgroundColor: theme.colors.surface,
           borderTopColor: theme.colors.border,
-          height: 68,
-          paddingBottom: 8,
+          height: 60 + insets.bottom,
+          paddingBottom: Math.max(insets.bottom, 8),
           paddingTop: 6,
         },
       }}

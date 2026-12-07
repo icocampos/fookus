@@ -1,0 +1,7 @@
+{
+  "name": "fookus-app-blocker",
+  "version": "0.1.0",
+  "description": "Privacy-preserving application restriction bridge for Fookus",
+  "main": "index.ts",
+  "private": true
+}

@@ -1,6 +1,6 @@
 import * as Haptics from 'expo-haptics'
 import { router } from 'expo-router'
-import { Minus, Plus, Settings2 } from 'lucide-react-native'
+import { Minus, Play, Plus, Settings2 } from 'lucide-react-native'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Alert, StyleSheet, View } from 'react-native'
@@ -94,6 +94,26 @@ export function FocusScreen() {
       scroll
       contentContainerStyle={styles.content}
       edges={['top', 'left', 'right']}
+      footer={
+        <Button
+          fullWidth
+          label={
+            activeSession
+              ? t('actions.resume', { ns: 'common' })
+              : t('actions.start', { ns: 'common' })
+          }
+          leadingIcon={
+            <Play
+              color={theme.colors.textOnPrimary}
+              fill={theme.colors.textOnPrimary}
+              size={22}
+            />
+          }
+          onPress={handleStart}
+          size="hero"
+          style={theme.shadows.elevated}
+        />
+      }
     >
       <View style={styles.header}>
         <View>
@@ -173,17 +193,6 @@ export function FocusScreen() {
           />
         </View>
       ) : null}
-
-      <Button
-        fullWidth
-        label={
-          activeSession
-            ? t('actions.resume', { ns: 'common' })
-            : t('actions.start', { ns: 'common' })
-        }
-        onPress={handleStart}
-        size="large"
-      />
 
       <View style={styles.cards}>
         <Card style={styles.progressCard}>

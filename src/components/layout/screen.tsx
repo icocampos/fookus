@@ -3,7 +3,7 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { useTheme } from '@/theme'
 
-import type { PropsWithChildren } from 'react'
+import type { PropsWithChildren, ReactNode } from 'react'
 import type { ScrollViewProps, ViewStyle } from 'react-native'
 import type { Edge } from 'react-native-safe-area-context'
 
@@ -14,6 +14,7 @@ export interface ScreenProps extends PropsWithChildren {
   readonly style?: ViewStyle
   readonly testID?: string
   readonly className?: string
+  readonly footer?: ReactNode
 }
 
 export function Screen({
@@ -24,6 +25,7 @@ export function Screen({
   children,
   testID,
   className,
+  footer,
 }: ScreenProps) {
   const { theme } = useTheme()
 
@@ -40,6 +42,10 @@ export function Screen({
     >
       {scroll ? (
         <ScrollView
+          alwaysBounceVertical={false}
+          automaticallyAdjustContentInsets={false}
+          bounces={false}
+          contentInsetAdjustmentBehavior="never"
           contentContainerStyle={[
             styles.scrollContent,
             { maxWidth: theme.sizes.contentMaxWidth },
@@ -47,7 +53,9 @@ export function Screen({
           ]}
           keyboardDismissMode="interactive"
           keyboardShouldPersistTaps="handled"
+          overScrollMode="never"
           showsVerticalScrollIndicator={false}
+          style={styles.scroll}
         >
           {children}
         </ScrollView>
@@ -62,6 +70,26 @@ export function Screen({
           {children}
         </View>
       )}
+      {footer ? (
+        <View
+          style={[
+            styles.footer,
+            {
+              backgroundColor: theme.colors.background,
+              borderTopColor: theme.colors.border,
+            },
+          ]}
+        >
+          <View
+            style={[
+              styles.footerContent,
+              { maxWidth: theme.sizes.contentMaxWidth },
+            ]}
+          >
+            {footer}
+          </View>
+        </View>
+      ) : null}
     </SafeAreaView>
   )
 }
@@ -73,7 +101,20 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     width: '100%',
   },
+  footer: {
+    borderTopWidth: StyleSheet.hairlineWidth,
+    paddingBottom: 12,
+    paddingHorizontal: 20,
+    paddingTop: 12,
+  },
+  footerContent: {
+    alignSelf: 'center',
+    width: '100%',
+  },
   safeArea: {
+    flex: 1,
+  },
+  scroll: {
     flex: 1,
   },
   scrollContent: {
