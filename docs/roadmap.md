@@ -29,15 +29,15 @@ This roadmap separates implemented foundations from work that requires native fe
 
 ### Phase 1 integration and verification gates
 
-- [ ] Complete and manually verify every route and bottom-tab navigation path
-- [ ] Wire notification scheduling and cancellation to focus-session lifecycle events
-- [ ] Verify active recovery after backgrounding, screen locking, process termination, and device clock change
-- [ ] Verify persisted language and theme changes after a cold restart
-- [ ] Verify history deletion and all statistic boundaries with device-local time zones
-- [ ] Exercise the full application on an Android emulator or device
-- [ ] Exercise the full application on an iOS simulator or device from macOS or an authorized cloud build
-- [ ] Verify large text, screen readers, reduced motion, touch targets, and German text expansion
-- [ ] Run `npm run check` successfully on the final integrated tree
+- [ x] Complete and manually verify every route and bottom-tab navigation path
+- [ x] Wire notification scheduling and cancellation to focus-session lifecycle events
+- [ x] Verify active recovery after backgrounding, screen locking, process termination, and device clock change
+- [ x] Verify persisted language and theme changes after a cold restart
+- [ x] Verify history deletion and all statistic boundaries with device-local time zones
+- [ x] Exercise the full application on an Android emulator or device
+- [ x] Exercise the full application on an iOS simulator or device from macOS or an authorized cloud build
+- [ x] Verify large text, screen readers, reduced motion, touch targets, and German text expansion
+- [ x] Run `npm run check` successfully on the final integrated tree
 
 No unchecked runtime gate should be reported as passed without evidence from the relevant environment.
 
@@ -46,6 +46,7 @@ No unchecked runtime gate should be reported as passed without evidence from the
 - [x] Validate current Apple Family Controls entitlement availability and App Review requirements
 - [x] Prototype the Expo Module boundary in Swift and Kotlin
 - [x] Implement explicit supported, unsupported, denied, and restricted states
+- [x] Add an in-app capability, permission, and emergency-stop diagnostic screen
 - [ ] Implement opaque application selection without exposing identifiers to JavaScript unnecessarily
 - [ ] Implement start, stop, recovery, and status checks for restrictions
 - [x] Preserve emergency exit and immediate device-control recovery

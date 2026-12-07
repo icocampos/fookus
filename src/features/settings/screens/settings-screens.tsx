@@ -4,6 +4,7 @@ import {
   Bell,
   Languages,
   MoonStar,
+  ShieldCheck,
   Timer,
 } from 'lucide-react-native'
 import { useTranslation } from 'react-i18next'
@@ -51,6 +52,15 @@ export function SettingsScreen() {
     <Screen scroll contentContainerStyle={styles.content}>
       <Header title={t('title')} />
       <Card style={styles.stack}>
+        <Button
+          fullWidth
+          label={t('appBlocking.title')}
+          leadingIcon={
+            <ShieldCheck color={theme.colors.textPrimary} size={19} />
+          }
+          onPress={() => router.push('/settings/app-blocking')}
+          variant="secondary"
+        />
         <Button
           fullWidth
           label={t('language.title')}

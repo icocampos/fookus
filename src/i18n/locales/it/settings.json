@@ -27,6 +27,35 @@
     "permissionRequired": "È necessaria l'autorizzazione alle notifiche per gli avvisi mentre Fookus è in background.",
     "openDeviceSettings": "Apri le impostazioni del dispositivo"
   },
+  "appBlocking": {
+    "title": "Blocco delle app",
+    "description": "Controlla il supporto e le autorizzazioni del dispositivo usati durante le sessioni di Concentrazione Profonda.",
+    "statusTitle": "Capacità del dispositivo",
+    "permissionTitle": "Autorizzazione",
+    "active": "Restrizioni attive",
+    "inactive": "Restrizioni inattive",
+    "checking": "Verifica…",
+    "supported": "Blocco completo disponibile",
+    "authorizationOnly": "Autorizzazione iOS disponibile; la selezione delle app è il prossimo passo",
+    "monitorOnly": "Solo monitoraggio dell'uso su Android",
+    "developmentBuildRequired": "Richiede una build di sviluppo di Fookus",
+    "unavailable": "Non disponibile su questo dispositivo",
+    "permission": {
+      "notDetermined": "Non richiesta",
+      "granted": "Concessa",
+      "denied": "Negata",
+      "restricted": "Limitata dal sistema",
+      "unsupported": "Non supportata"
+    },
+    "requestPermission": "Consenti accesso al dispositivo",
+    "openSystemSettings": "Apri impostazioni di sistema",
+    "refreshStatus": "Aggiorna stato",
+    "stopRestrictions": "Interrompi subito le restrizioni",
+    "selectionPendingTitle": "Selezione delle app",
+    "selectionPending": "La selezione privata delle app non è ancora disponibile in questa build. Fookus non indicherà mai che le app sono bloccate prima che la selezione e la protezione native siano attive.",
+    "privacyNote": "Su iOS, gli identificatori selezionati restano opachi e non vengono esposti a JavaScript.",
+    "error": "Impossibile leggere lo stato del dispositivo. Riprova."
+  },
   "focus": {
     "title": "Impostazioni di concentrazione",
     "pomodoro": "Pomodoro",

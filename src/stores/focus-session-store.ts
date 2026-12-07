@@ -14,6 +14,7 @@ import {
   type FinalizedSessionInput,
 } from '@/database/repositories'
 import { getRepositories } from '@/database/runtime'
+import { appBlockerService } from '@/features/app-blocker/services/app-blocker'
 import { queryClient } from '@/providers/query-client'
 
 const focusEngine = new FocusEngine({ now: () => Date.now() })
@@ -132,6 +133,14 @@ const finalizeSession = async (
 const snapshotOf = (session: FocusSessionState | null) =>
   session ? createTimerSnapshot(session) : null
 
+const stopRestrictionsSafely = async (): Promise<void> => {
+  try {
+    await appBlockerService.stopRestrictions()
+  } catch {
+    // Session completion must never be blocked by native cleanup failure.
+  }
+}
+
 export const useFocusSessionStore = create<FocusSessionStore>((set, get) => {
   const applySession = async (
     nextSession: FocusSessionState,
@@ -141,6 +150,7 @@ export const useFocusSessionStore = create<FocusSessionStore>((set, get) => {
       nextSession.status === 'completed' ||
       nextSession.status === 'cancelled'
     ) {
+      await stopRestrictionsSafely()
       const completedSession = await finalizeSession(nextSession)
       set({
         session: null,
@@ -193,6 +203,7 @@ export const useFocusSessionStore = create<FocusSessionStore>((set, get) => {
         )
 
         if (!active || !isFocusSessionState(active.state)) {
+          await stopRestrictionsSafely()
           if (active) {
             await getRepositories().activeSessions.clear(
               DEFAULT_LOCAL_PROFILE_ID,

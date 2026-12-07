@@ -27,6 +27,35 @@
     "permissionRequired": "Für Hinweise im Hintergrund benötigt Fookus die Berechtigung für Benachrichtigungen.",
     "openDeviceSettings": "Geräteeinstellungen öffnen"
   },
+  "appBlocking": {
+    "title": "App-Sperre",
+    "description": "Prüfe die Geräteunterstützung und Berechtigungen für Tiefenfokus-Sitzungen.",
+    "statusTitle": "Gerätefunktion",
+    "permissionTitle": "Berechtigung",
+    "active": "Einschränkungen aktiv",
+    "inactive": "Einschränkungen inaktiv",
+    "checking": "Wird geprüft…",
+    "supported": "Vollständige Sperre verfügbar",
+    "authorizationOnly": "iOS-Autorisierung verfügbar; die App-Auswahl folgt als Nächstes",
+    "monitorOnly": "Unter Android nur Nutzungsüberwachung",
+    "developmentBuildRequired": "Erfordert einen Fookus-Development-Build",
+    "unavailable": "Auf diesem Gerät nicht verfügbar",
+    "permission": {
+      "notDetermined": "Nicht angefordert",
+      "granted": "Erteilt",
+      "denied": "Abgelehnt",
+      "restricted": "Vom System eingeschränkt",
+      "unsupported": "Nicht unterstützt"
+    },
+    "requestPermission": "Gerätezugriff erlauben",
+    "openSystemSettings": "Systemeinstellungen öffnen",
+    "refreshStatus": "Status aktualisieren",
+    "stopRestrictions": "Einschränkungen sofort beenden",
+    "selectionPendingTitle": "App-Auswahl",
+    "selectionPending": "Die private App-Auswahl ist in diesem Build noch nicht verfügbar. Fookus meldet Apps erst dann als gesperrt, wenn die native Auswahl und der Schutz aktiv sind.",
+    "privacyNote": "Unter iOS bleiben ausgewählte App-Kennungen undurchsichtig und werden JavaScript nicht offengelegt.",
+    "error": "Der Gerätestatus konnte nicht gelesen werden. Versuche es erneut."
+  },
   "focus": {
     "title": "Fokuseinstellungen",
     "pomodoro": "Pomodoro",

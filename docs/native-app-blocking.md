@@ -2,7 +2,7 @@
 
 ## Status
 
-Phase 2 now includes a local Expo Module prototype for Android and iOS. It establishes the native boundary, permission checks, permission entry points, restriction status, and emergency stop behavior. It does not claim that full application selection or blocking is complete.
+Phase 2 now includes a local Expo Module prototype for Android and iOS. It establishes the native boundary, permission checks, permission entry points, restriction status, and emergency stop behavior. The app exposes these states under Settings > App blocking, including a manual status refresh and immediate restriction cleanup. Session completion, cancellation, and recovery without an active session also perform best-effort cleanup. It does not claim that full application selection or blocking is complete.
 
 ## iOS
 

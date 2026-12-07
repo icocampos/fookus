@@ -27,6 +27,35 @@
     "permissionRequired": "Notification permission is required for alerts while Fookus is in the background.",
     "openDeviceSettings": "Open device settings"
   },
+  "appBlocking": {
+    "title": "App blocking",
+    "description": "Review device support and permissions used during Deep Focus sessions.",
+    "statusTitle": "Device capability",
+    "permissionTitle": "Permission",
+    "active": "Restrictions active",
+    "inactive": "Restrictions inactive",
+    "checking": "Checking…",
+    "supported": "Full blocking available",
+    "authorizationOnly": "iOS authorization available; app selection is next",
+    "monitorOnly": "Android usage monitoring only",
+    "developmentBuildRequired": "Requires a Fookus development build",
+    "unavailable": "Unavailable on this device",
+    "permission": {
+      "notDetermined": "Not requested",
+      "granted": "Granted",
+      "denied": "Denied",
+      "restricted": "Restricted by the system",
+      "unsupported": "Unsupported"
+    },
+    "requestPermission": "Allow device access",
+    "openSystemSettings": "Open system settings",
+    "refreshStatus": "Refresh status",
+    "stopRestrictions": "Stop restrictions now",
+    "selectionPendingTitle": "App selection",
+    "selectionPending": "Private app selection is not available in this build yet. Fookus will never claim that apps are blocked before the native selection and shield are active.",
+    "privacyNote": "On iOS, selected app identifiers remain opaque and are not exposed to JavaScript.",
+    "error": "The device status could not be read. Try again."
+  },
   "focus": {
     "title": "Focus settings",
     "pomodoro": "Pomodoro",
