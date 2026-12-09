@@ -12,7 +12,7 @@ Current prototype status:
 
 - Expo Go loads the TypeScript fallback and reports that a development build is required.
 - Android can inspect and request Usage Access, but truthfully reports `monitor-only`; UsageStatsManager cannot block apps by itself.
-- iOS can inspect/request Family Controls authorization and clear Managed Settings, but reports `authorization-only` until opaque application selection is implemented.
-- No Accessibility Service, fake success state, package identifier exposure, or irreversible restriction is used.
+- iOS can inspect/request Family Controls authorization, present the private system picker, persist opaque tokens in an App Group, apply Managed Settings shields, report status, and clear restrictions immediately.
+- No Accessibility Service, fake success state, package identifier exposure to JavaScript, or irreversible restriction is used.
 
 See `docs/native-app-blocking.md` for entitlement and policy requirements.

@@ -9,7 +9,11 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "app.fookus.mobile"
+      "bundleIdentifier": "app.fookus.mobile",
+      "entitlements": {
+        "com.apple.developer.family-controls": true,
+        "com.apple.security.application-groups": ["group.app.fookus.mobile"]
+      }
     },
     "android": {
       "adaptiveIcon": {

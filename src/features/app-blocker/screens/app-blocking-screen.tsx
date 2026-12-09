@@ -22,6 +22,7 @@ interface BlockerState {
   readonly support: AppBlockerSupport
   readonly permission: AppBlockerPermission
   readonly active: boolean
+  readonly hasSelection: boolean
 }
 
 export function AppBlockingScreen() {
@@ -36,12 +37,13 @@ export function AppBlockingScreen() {
     setError(false)
 
     try {
-      const [support, permission, active] = await Promise.all([
+      const [support, permission, active, hasSelection] = await Promise.all([
         appBlockerService.checkSupport(),
         appBlockerService.getPermission(),
         appBlockerService.isRestrictionActive(),
+        appBlockerService.hasSelection(),
       ])
-      setState({ support, permission, active })
+      setState({ support, permission, active, hasSelection })
     } catch {
       setError(true)
     } finally {
@@ -56,9 +58,10 @@ export function AppBlockingScreen() {
       appBlockerService.checkSupport(),
       appBlockerService.getPermission(),
       appBlockerService.isRestrictionActive(),
+      appBlockerService.hasSelection(),
     ])
-      .then(([support, permission, active]) => {
-        if (mounted) setState({ support, permission, active })
+      .then(([support, permission, active, hasSelection]) => {
+        if (mounted) setState({ support, permission, active, hasSelection })
       })
       .catch(() => {
         if (mounted) setError(true)
@@ -98,6 +101,21 @@ export function AppBlockingScreen() {
     setError(false)
     try {
       await appBlockerService.stopRestrictions()
+      await refresh()
+    } catch {
+      setError(true)
+      setLoading(false)
+    }
+  }
+
+  const selectApplications = async () => {
+    setLoading(true)
+    setError(false)
+    try {
+      await appBlockerService.selectApplications(
+        t('appBlocking.selectionTitle'),
+        t('actions.done', { ns: 'common' }),
+      )
       await refresh()
     } catch {
       setError(true)
@@ -206,6 +224,20 @@ export function AppBlockingScreen() {
             variant="secondary"
           />
         ) : null}
+        {state?.support.status === 'supported' &&
+        state.permission === 'granted' ? (
+          <Button
+            fullWidth
+            label={t(
+              state.hasSelection
+                ? 'appBlocking.changeSelection'
+                : 'appBlocking.selectApplications',
+            )}
+            loading={loading}
+            onPress={() => void selectApplications()}
+            variant="secondary"
+          />
+        ) : null}
         {state?.active ? (
           <Button
             fullWidth
@@ -227,10 +259,12 @@ export function AppBlockingScreen() {
 
       <Card style={styles.noticeCard}>
         <Typography variant="heading">
-          {t('appBlocking.selectionPendingTitle')}
+          {t('appBlocking.selectionTitle')}
         </Typography>
         <Typography color="textSecondary">
-          {t('appBlocking.selectionPending')}
+          {state?.hasSelection
+            ? t('appBlocking.selectionReady')
+            : t('appBlocking.selectionRequired')}
         </Typography>
         <Typography color="textMuted" variant="caption">
           {t('appBlocking.privacyNote')}

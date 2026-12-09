@@ -11,6 +11,9 @@ export interface FookusAppBlockerNativeModule {
   getPermissionStatusAsync(): Promise<NativeBlockerPermission>
   requestPermissionAsync(): Promise<NativeBlockerPermission>
   openPermissionSettingsAsync(): Promise<boolean>
+  hasSelectionAsync(): Promise<boolean>
+  selectApplicationsAsync(title: string, doneLabel: string): Promise<boolean>
+  startRestrictionsAsync(): Promise<boolean>
   isRestrictionActiveAsync(): Promise<boolean>
   stopRestrictionsAsync(): Promise<boolean>
 }

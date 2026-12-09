@@ -2,7 +2,7 @@
 
 ## Status
 
-Phase 2 now includes a local Expo Module prototype for Android and iOS. It establishes the native boundary, permission checks, permission entry points, restriction status, and emergency stop behavior. The app exposes these states under Settings > App blocking, including a manual status refresh and immediate restriction cleanup. Session completion, cancellation, and recovery without an active session also perform best-effort cleanup. It does not claim that full application selection or blocking is complete.
+Phase 2 includes a local Expo Module for Android and iOS. It establishes the native boundary, permission checks, permission entry points, restriction status, and emergency stop behavior. On iOS it also presents the system Family Activity picker, stores the opaque selection in an App Group, and applies Managed Settings shields during Deep Focus. The app exposes these states under Settings > App blocking, including a manual status refresh and immediate restriction cleanup. Session completion, cancellation, and recovery without an active session also perform best-effort cleanup.
 
 ## iOS
 
@@ -11,7 +11,9 @@ The supported Apple path uses Family Controls, Managed Settings, Device Activity
 - A development build is required; Expo Go cannot contain the custom module.
 - The Family Controls capability must be enabled before requesting authorization.
 - Distribution requires registering the app and any Screen Time extensions for the Family Controls entitlement.
-- The current module reports `authorization-only` because the SwiftUI `FamilyActivityPicker`, opaque token persistence, and shield lifecycle are not implemented yet.
+- The module reports `full` after it is compiled into an entitled development build.
+- The SwiftUI `FamilyActivityPicker` writes its `Codable` opaque selection directly to `group.app.fookus.mobile`. JavaScript receives only boolean completion and status values.
+- Starting or recovering a running Deep Focus session reapplies the selected application, category, and web-domain shields. Completion, cancellation, emergency exit, or recovery without an active session clears them.
 - JavaScript must never receive bundle identifiers selected through Family Controls.
 - Emergency exit calls `ManagedSettingsStore.clearAllSettings()` so users can regain device control.
 
@@ -41,12 +43,9 @@ On macOS, iOS can also be generated and built locally after the entitlement is p
 npm run ios
 ```
 
-## Remaining implementation gates
+## Remaining external validation gates
 
-- Implement the iOS FamilyActivityPicker as a native Expo view.
-- Persist only opaque Family Controls tokens in an App Group container.
-- Apply and restore Managed Settings shields around Deep Focus sessions.
 - Add Device Activity extensions if scheduled/background enforcement is required.
 - Decide whether Android has a store-compliant effective restriction mechanism.
-- Test process death, reboot, authorization revocation, emergency exit, and OS upgrades on physical devices.
+- Execute `native-app-blocking-test-plan.md` on physical devices.
 - Complete Apple entitlement approval and both stores' policy review before production claims.

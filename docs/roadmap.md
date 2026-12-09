@@ -47,11 +47,11 @@ No unchecked runtime gate should be reported as passed without evidence from the
 - [x] Prototype the Expo Module boundary in Swift and Kotlin
 - [x] Implement explicit supported, unsupported, denied, and restricted states
 - [x] Add an in-app capability, permission, and emergency-stop diagnostic screen
-- [ ] Implement opaque application selection without exposing identifiers to JavaScript unnecessarily
-- [ ] Implement start, stop, recovery, and status checks for restrictions
+- [x] Implement opaque iOS application selection without exposing identifiers or tokens to JavaScript
+- [x] Implement start, stop, process-recovery, and status checks for iOS restrictions
 - [x] Preserve emergency exit and immediate device-control recovery
 - [x] Evaluate Android `UsageStatsManager`, notification access, and permitted APIs without accessibility workarounds
-- [ ] Test policy compliance, battery impact, process death, reboot, and OS-version differences
+- [ ] Test policy compliance, battery impact, process death, reboot, and OS-version differences on physical devices (see `native-app-blocking-test-plan.md`)
 - [x] Document platform limitations honestly in repository documentation
 
 ## Phase 3 — Supabase authentication and user profiles

@@ -14,17 +14,14 @@ export type AppBlockerSupport =
 export type AppBlockerPermission =
   'not-determined' | 'granted' | 'denied' | 'restricted' | 'unsupported'
 
-export interface AppSelectionToken {
-  readonly opaqueValue: string
-}
-
 export interface AppBlockerService {
   checkSupport(): Promise<AppBlockerSupport>
   getPermission(): Promise<AppBlockerPermission>
   requestPermission(): Promise<AppBlockerPermission>
   openPermissionSettings(): Promise<boolean>
-  selectApplications(): Promise<AppSelectionToken | null>
-  startRestrictions(selection: AppSelectionToken): Promise<void>
+  hasSelection(): Promise<boolean>
+  selectApplications(title: string, doneLabel: string): Promise<boolean>
+  startRestrictions(): Promise<boolean>
   stopRestrictions(): Promise<void>
   isRestrictionActive(): Promise<boolean>
 }
@@ -49,14 +46,16 @@ export class UnsupportedAppBlockerService implements AppBlockerService {
     return Promise.resolve(false)
   }
 
-  public selectApplications(): Promise<AppSelectionToken | null> {
-    return Promise.resolve(null)
+  public hasSelection(): Promise<boolean> {
+    return Promise.resolve(false)
   }
 
-  public startRestrictions(): Promise<void> {
-    return Promise.reject(
-      new Error('Application blocking is unavailable on this build'),
-    )
+  public selectApplications(): Promise<boolean> {
+    return Promise.resolve(false)
+  }
+
+  public startRestrictions(): Promise<boolean> {
+    return Promise.resolve(false)
   }
 
   public stopRestrictions(): Promise<void> {
@@ -108,14 +107,21 @@ export class NativeAppBlockerService implements AppBlockerService {
       : false
   }
 
-  public selectApplications(): Promise<AppSelectionToken | null> {
-    return Promise.resolve(null)
+  public async hasSelection(): Promise<boolean> {
+    return FookusAppBlocker ? FookusAppBlocker.hasSelectionAsync() : false
   }
 
-  public startRestrictions(): Promise<void> {
-    return Promise.reject(
-      new Error('Native application selection is not implemented yet'),
-    )
+  public async selectApplications(
+    title: string,
+    doneLabel: string,
+  ): Promise<boolean> {
+    return FookusAppBlocker
+      ? FookusAppBlocker.selectApplicationsAsync(title, doneLabel)
+      : false
+  }
+
+  public async startRestrictions(): Promise<boolean> {
+    return FookusAppBlocker ? FookusAppBlocker.startRestrictionsAsync() : false
   }
 
   public async stopRestrictions(): Promise<void> {

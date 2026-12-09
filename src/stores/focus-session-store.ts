@@ -141,6 +141,14 @@ const stopRestrictionsSafely = async (): Promise<void> => {
   }
 }
 
+const startRestrictionsSafely = async (): Promise<void> => {
+  try {
+    await appBlockerService.startRestrictions()
+  } catch {
+    // A session must remain usable when native restrictions are unavailable.
+  }
+}
+
 export const useFocusSessionStore = create<FocusSessionStore>((set, get) => {
   const applySession = async (
     nextSession: FocusSessionState,
@@ -215,6 +223,12 @@ export const useFocusSessionStore = create<FocusSessionStore>((set, get) => {
         }
 
         const reconciled = focusEngine.reconcile(active.state)
+        if (
+          reconciled.state.mode === 'deep-focus' &&
+          reconciled.state.status === 'running'
+        ) {
+          await startRestrictionsSafely()
+        }
         await applySession(reconciled.state, reconciled.events.length > 0)
         set({ isRecovering: false })
       } catch (error) {
@@ -237,6 +251,9 @@ export const useFocusSessionStore = create<FocusSessionStore>((set, get) => {
         mode,
         ...(configuration ? { configuration } : {}),
       })
+      if (mode === 'deep-focus') {
+        await startRestrictionsSafely()
+      }
       await applySession(focusEngine.start(created).state)
     },
     startCurrent: () =>

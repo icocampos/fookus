@@ -35,6 +35,15 @@ class FookusAppBlockerModule : Module() {
   suspend fun openPermissionSettingsAsync(): Boolean = openUsageAccessSettings()
 
   @JS
+  suspend fun hasSelectionAsync(): Boolean = false
+
+  @JS
+  suspend fun selectApplicationsAsync(title: String, doneLabel: String): Boolean = false
+
+  @JS
+  suspend fun startRestrictionsAsync(): Boolean = false
+
+  @JS
   suspend fun isRestrictionActiveAsync(): Boolean = false
 
   @JS
