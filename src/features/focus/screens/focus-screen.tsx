@@ -22,6 +22,7 @@ import {
   SegmentedControl,
   Typography,
 } from '@/components/ui'
+import { appBlockerService } from '@/features/app-blocker/services/app-blocker'
 import { useFocusStatistics } from '@/features/statistics/hooks/use-focus-statistics'
 import { useFocusSessionStore } from '@/stores/focus-session-store'
 import { useTheme } from '@/theme'
@@ -39,11 +40,12 @@ const formatTimer = (milliseconds: number): string => {
 }
 
 export function FocusScreen() {
-  const { t } = useTranslation(['focus', 'common'])
+  const { t } = useTranslation(['focus', 'common', 'settings'])
   const { theme } = useTheme()
   const [mode, setMode] = useState<FocusMode>('pomodoro')
   const [durationMinutes, setDurationMinutes] = useState(25)
   const [freeTarget, setFreeTarget] = useState<'none' | 'target'>('none')
+  const [isStarting, setIsStarting] = useState(false)
   const activeSession = useFocusSessionStore((state) => state.session)
   const startSession = useFocusSessionStore((state) => state.startSession)
   const statisticsQuery = useFocusStatistics()
@@ -83,17 +85,69 @@ export function FocusScreen() {
   }
 
   const begin = async () => {
-    await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium)
-    await startSession(
-      mode,
-      mode === 'free' && freeTarget === 'none'
-        ? undefined
-        : durationMinutes * MINUTE_MS,
-    )
-    router.push('/session/active')
+    setIsStarting(true)
+    try {
+      await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium)
+      await startSession(
+        mode,
+        mode === 'free' && freeTarget === 'none'
+          ? undefined
+          : durationMinutes * MINUTE_MS,
+      )
+      router.push('/session/active')
+    } finally {
+      setIsStarting(false)
+    }
   }
 
-  const handleStart = () => {
+  const prepareDeepFocus = async (): Promise<boolean> => {
+    const support = await appBlockerService.checkSupport()
+
+    // Android is intentionally monitoring-only, while Expo Go cannot present
+    // the native iOS picker. Neither should prevent the timer from starting.
+    if (support.status !== 'supported') return true
+
+    let permission = await appBlockerService.getPermission()
+    if (permission === 'not-determined') {
+      permission = await appBlockerService.requestPermission()
+    }
+
+    if (permission !== 'granted') {
+      Alert.alert(
+        t('deepFocus.permissionTitle'),
+        t('deepFocus.permissionRequired'),
+      )
+      return false
+    }
+
+    if (await appBlockerService.hasSelection()) return true
+
+    const saved = await appBlockerService.selectApplications(
+      t('appBlocking.selectionTitle', { ns: 'settings' }),
+      t('actions.done', { ns: 'common' }),
+    )
+
+    if (!saved) {
+      Alert.alert(
+        t('deepFocus.selectionTitle'),
+        t('deepFocus.selectionRequired'),
+      )
+    }
+
+    return saved
+  }
+
+  const confirmDeepFocus = () => {
+    Alert.alert(t('deepFocus.noticeTitle'), t('deepFocus.notice'), [
+      { text: t('actions.cancel', { ns: 'common' }), style: 'cancel' },
+      {
+        text: t('actions.continue', { ns: 'common' }),
+        onPress: () => void begin(),
+      },
+    ])
+  }
+
+  const handleStart = async () => {
     if (activeSession) {
       router.push('/session/active')
       return
@@ -104,13 +158,14 @@ export function FocusScreen() {
       return
     }
 
-    Alert.alert(t('deepFocus.noticeTitle'), t('deepFocus.notice'), [
-      { text: t('actions.cancel', { ns: 'common' }), style: 'cancel' },
-      {
-        text: t('actions.continue', { ns: 'common' }),
-        onPress: () => void begin(),
-      },
-    ])
+    setIsStarting(true)
+    try {
+      if (await prepareDeepFocus()) confirmDeepFocus()
+    } catch {
+      Alert.alert(t('deepFocus.setupErrorTitle'), t('deepFocus.setupError'))
+    } finally {
+      setIsStarting(false)
+    }
   }
 
   return (
@@ -121,6 +176,7 @@ export function FocusScreen() {
       footer={
         <Button
           fullWidth
+          loading={isStarting}
           label={
             activeSession
               ? t('actions.resume', { ns: 'common' })
@@ -133,7 +189,7 @@ export function FocusScreen() {
               size={22}
             />
           }
-          onPress={handleStart}
+          onPress={() => void handleStart()}
           size="hero"
           style={theme.shadows.elevated}
         />

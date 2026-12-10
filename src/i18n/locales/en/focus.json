@@ -55,6 +55,12 @@
   "deepFocus": {
     "noticeTitle": "Before you begin",
     "notice": "Deep focus has no regular pause. You can always use the emergency exit to regain control of your device.",
+    "permissionTitle": "Permission required",
+    "permissionRequired": "Allow Screen Time access to choose the apps that will be blocked during Deep Focus.",
+    "selectionTitle": "Choose at least one app",
+    "selectionRequired": "Select the apps you want to block before starting your first Deep Focus session.",
+    "setupErrorTitle": "Deep Focus could not be prepared",
+    "setupError": "Check the Screen Time permission and try again.",
     "emergencyExit": "Emergency exit",
     "exitTitle": "End deep focus early?",
     "exitMessage": "Use this when you need immediate access to your device. Your focused time will still be saved."

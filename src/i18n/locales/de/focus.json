@@ -55,6 +55,12 @@
   "deepFocus": {
     "noticeTitle": "Bevor du beginnst",
     "notice": "Der tiefe Fokus hat keine normale Pausenfunktion. Über den Notausstieg kannst du jederzeit die Kontrolle über dein Gerät zurückerlangen.",
+    "permissionTitle": "Berechtigung erforderlich",
+    "permissionRequired": "Erlaube den Zugriff auf die Bildschirmzeit, um Apps auszuwählen, die im tiefen Fokus blockiert werden.",
+    "selectionTitle": "Wähle mindestens eine App",
+    "selectionRequired": "Wähle vor deiner ersten tiefen Fokus-Sitzung die Apps aus, die du blockieren möchtest.",
+    "setupErrorTitle": "Tiefer Fokus konnte nicht vorbereitet werden",
+    "setupError": "Prüfe die Bildschirmzeit-Berechtigung und versuche es erneut.",
     "emergencyExit": "Notausstieg",
     "exitTitle": "Tiefen Fokus vorzeitig beenden?",
     "exitMessage": "Nutze diese Option, wenn du sofort auf dein Gerät zugreifen musst. Deine Fokuszeit wird trotzdem gespeichert."

@@ -55,6 +55,12 @@
   "deepFocus": {
     "noticeTitle": "Antes de começar",
     "notice": "O foco profundo não tem uma pausa comum. Você sempre pode usar a saída de emergência para retomar o controle do dispositivo.",
+    "permissionTitle": "Permissão necessária",
+    "permissionRequired": "Permita o acesso ao Tempo de Uso para escolher os apps que serão bloqueados durante o Foco Profundo.",
+    "selectionTitle": "Escolha pelo menos um app",
+    "selectionRequired": "Selecione os apps que deseja bloquear antes de iniciar sua primeira sessão de Foco Profundo.",
+    "setupErrorTitle": "Não foi possível preparar o Foco Profundo",
+    "setupError": "Confira a permissão de Tempo de Uso e tente novamente.",
     "emergencyExit": "Saída de emergência",
     "exitTitle": "Encerrar o foco profundo antes do fim?",
     "exitMessage": "Use esta opção quando precisar acessar o dispositivo imediatamente. Seu tempo de foco ainda será salvo."

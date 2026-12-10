@@ -55,6 +55,12 @@
   "deepFocus": {
     "noticeTitle": "Antes de empezar",
     "notice": "La concentración profunda no tiene una pausa normal. Siempre puedes usar la salida de emergencia para recuperar el control de tu dispositivo.",
+    "permissionTitle": "Permiso necesario",
+    "permissionRequired": "Permite el acceso a Tiempo de uso para elegir las aplicaciones que se bloquearán durante la concentración profunda.",
+    "selectionTitle": "Elige al menos una aplicación",
+    "selectionRequired": "Selecciona las aplicaciones que quieres bloquear antes de iniciar tu primera sesión de concentración profunda.",
+    "setupErrorTitle": "No se pudo preparar la concentración profunda",
+    "setupError": "Comprueba el permiso de Tiempo de uso e inténtalo de nuevo.",
     "emergencyExit": "Salida de emergencia",
     "exitTitle": "¿Finalizar antes la concentración profunda?",
     "exitMessage": "Úsala si necesitas acceder de inmediato a tu dispositivo. Tu tiempo de concentración se guardará igualmente."

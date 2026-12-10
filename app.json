@@ -49,6 +49,12 @@
         }
       ],
       "expo-asset"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "620680c2-736f-43a6-aca2-a95f8d8fc545"
+      }
+    },
+    "owner": "icaroacampos"
   }
 }
