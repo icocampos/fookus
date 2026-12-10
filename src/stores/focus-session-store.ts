@@ -9,13 +9,11 @@ import {
   type FocusTimerSnapshot,
 } from '@/core/timer'
 import { createDatabaseId } from '@/database/ids'
-import {
-  DEFAULT_LOCAL_PROFILE_ID,
-  type FinalizedSessionInput,
-} from '@/database/repositories'
+import { type FinalizedSessionInput } from '@/database/repositories'
 import { getRepositories } from '@/database/runtime'
 import { appBlockerService } from '@/features/app-blocker/services/app-blocker'
 import { queryClient } from '@/providers/query-client'
+import { getActiveProfileId } from '@/services/supabase/active-identity'
 
 const focusEngine = new FocusEngine({ now: () => Date.now() })
 
@@ -53,7 +51,7 @@ interface FocusSessionStore {
 
 const toActiveSnapshot = (session: FocusSessionState) => ({
   id: session.id,
-  userId: DEFAULT_LOCAL_PROFILE_ID,
+  userId: getActiveProfileId(),
   mode: session.mode,
   status: session.status as 'running' | 'paused',
   phase: session.phase,
@@ -76,7 +74,7 @@ const persistActiveSession = async (
     return
   }
 
-  await repositories.activeSessions.clear(DEFAULT_LOCAL_PROFILE_ID, session.id)
+  await repositories.activeSessions.clear(getActiveProfileId(), session.id)
 }
 
 const toFinalizedSession = (
@@ -87,7 +85,7 @@ const toFinalizedSession = (
 
   return {
     id: session.id,
-    userId: DEFAULT_LOCAL_PROFILE_ID,
+    userId: getActiveProfileId(),
     mode: session.mode,
     status: session.status === 'cancelled' ? 'cancelled' : 'completed',
     startedAt,
@@ -206,15 +204,16 @@ export const useFocusSessionStore = create<FocusSessionStore>((set, get) => {
       set({ isRecovering: true, error: null })
 
       try {
-        const active = await getRepositories().activeSessions.getForUser(
-          DEFAULT_LOCAL_PROFILE_ID,
-        )
+        const active =
+          await getRepositories().activeSessions.getForUser(
+            getActiveProfileId(),
+          )
 
         if (!active || !isFocusSessionState(active.state)) {
           await stopRestrictionsSafely()
           if (active) {
             await getRepositories().activeSessions.clear(
-              DEFAULT_LOCAL_PROFILE_ID,
+              getActiveProfileId(),
               active.id,
             )
           }

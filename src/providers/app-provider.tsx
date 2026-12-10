@@ -10,9 +10,13 @@ import {
 
 import { localNotificationService } from '@/core/notifications/local-notification-service'
 import { initializeDatabase } from '@/database/client'
-import { DEFAULT_LOCAL_PROFILE_ID } from '@/database/repositories'
 import { getRepositories } from '@/database/runtime'
 import { initializeI18n, i18n } from '@/i18n'
+import {
+  getActiveProfileId,
+  GUEST_PROFILE_ID,
+} from '@/services/supabase/active-identity'
+import { useAuthStore } from '@/stores/auth-store'
 import { useFocusSessionStore } from '@/stores/focus-session-store'
 import {
   usePreferencesStore,
@@ -70,7 +74,8 @@ export const AppProvider = ({ children }: PropsWithChildren) => {
 
       try {
         await initializeDatabase()
-        await getRepositories().localProfiles.ensure(DEFAULT_LOCAL_PROFILE_ID)
+        await getRepositories().localProfiles.ensure(GUEST_PROFILE_ID)
+        await useAuthStore.getState().initialize()
       } catch (error) {
         throw new Error(`SQLite initialization failed: ${describeError(error)}`)
       }
@@ -117,7 +122,7 @@ export const AppProvider = ({ children }: PropsWithChildren) => {
 
     void getRepositories()
       .settings.save({
-        userId: DEFAULT_LOCAL_PROFILE_ID,
+        userId: getActiveProfileId(),
         language: languagePreference === 'system' ? null : languagePreference,
         followsSystemLanguage: languagePreference === 'system',
         theme: themePreference,

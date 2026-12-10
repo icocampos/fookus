@@ -9,6 +9,7 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
+      "usesAppleSignIn": true,
       "bundleIdentifier": "app.fookus.mobile",
       "entitlements": {
         "com.apple.developer.family-controls": true,
@@ -40,6 +41,7 @@
       "expo-sqlite",
       "expo-localization",
       "expo-secure-store",
+      "expo-apple-authentication",
       "expo-audio",
       [
         "expo-notifications",
@@ -48,7 +50,9 @@
           "defaultChannel": "focus-sessions"
         }
       ],
-      "expo-asset"
+      "expo-asset",
+      "expo-web-browser",
+      "expo-status-bar"
     ],
     "extra": {
       "eas": {

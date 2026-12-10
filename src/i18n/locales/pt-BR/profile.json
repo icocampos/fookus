@@ -2,6 +2,12 @@
   "title": "Perfil",
   "guestName": "Perfil local",
   "guestDescription": "Seus dados de foco permanecem neste dispositivo.",
+  "accountDescription": "A identidade da sua conta fica disponível offline neste dispositivo.",
+  "cancel": "Cancelar",
+  "errorTitle": "Erro na conta",
+  "deleteConfirmation": "Excluir esta conta permanentemente? Os dados locais do perfil convidado permanecem separados.",
+  "signedInNotice": "Ao sair, o aplicativo volta ao perfil convidado isolado.",
+  "guestNotice": "Entre para usar um perfil de conta separado.",
   "subscription": {
     "title": "Plano",
     "free": "Grátis",
@@ -22,6 +28,7 @@
     "privacy": "Política de privacidade",
     "terms": "Termos de serviço",
     "signOut": "Sair",
+    "signIn": "Entrar ou criar conta",
     "deleteAccount": "Excluir conta"
   },
   "unavailableOffline": "Esta ação da conta exige conexão com a internet.",

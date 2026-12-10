@@ -2,6 +2,12 @@
   "title": "Perfil",
   "guestName": "Perfil local",
   "guestDescription": "Tus datos de concentración permanecen en este dispositivo.",
+  "accountDescription": "La identidad de tu cuenta está disponible sin conexión en este dispositivo.",
+  "cancel": "Cancelar",
+  "errorTitle": "Error de cuenta",
+  "deleteConfirmation": "¿Eliminar esta cuenta permanentemente? Los datos locales del perfil de invitado permanecen separados.",
+  "signedInNotice": "Al cerrar sesión se vuelve al perfil de invitado aislado.",
+  "guestNotice": "Inicia sesión para usar un perfil de cuenta separado.",
   "subscription": {
     "title": "Plan",
     "free": "Gratis",
@@ -22,6 +28,7 @@
     "privacy": "Política de privacidad",
     "terms": "Términos del servicio",
     "signOut": "Cerrar sesión",
+    "signIn": "Iniciar sesión o crear cuenta",
     "deleteAccount": "Eliminar cuenta"
   },
   "unavailableOffline": "Esta acción de cuenta requiere conexión a internet.",

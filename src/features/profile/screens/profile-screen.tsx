@@ -14,12 +14,14 @@ import {
   Trash2,
 } from 'lucide-react-native'
 import { useTranslation } from 'react-i18next'
-import { Pressable, StyleSheet, View } from 'react-native'
+import { Alert, Pressable, StyleSheet, View } from 'react-native'
 
 import { Screen } from '@/components/layout/screen'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Typography } from '@/components/ui/typography'
+import { deleteAccount } from '@/services/supabase/auth'
+import { useAuthStore } from '@/stores/auth-store'
 import { useTheme } from '@/theme'
 
 import type { ReactNode } from 'react'
@@ -102,7 +104,29 @@ function ProfileRow({
 export function ProfileScreen() {
   const { t } = useTranslation('profile')
   const { theme } = useTheme()
+  const user = useAuthStore((state) => state.user)
+  const signOut = useAuthStore((state) => state.signOut)
+  const isConfigured = useAuthStore((state) => state.isConfigured)
   const iconColor = theme.colors.textSecondary
+
+  const confirmDelete = () => {
+    Alert.alert(t('items.deleteAccount'), t('deleteConfirmation'), [
+      { text: t('cancel'), style: 'cancel' },
+      {
+        text: t('items.deleteAccount'),
+        style: 'destructive',
+        onPress: () =>
+          void deleteAccount()
+            .then(() => signOut())
+            .catch((error: unknown) =>
+              Alert.alert(
+                t('errorTitle'),
+                error instanceof Error ? error.message : String(error),
+              ),
+            ),
+      },
+    ])
+  }
 
   return (
     <Screen
@@ -134,9 +158,11 @@ export function ProfileScreen() {
           />
         </View>
         <View style={styles.identityCopy}>
-          <Typography variant="heading">{t('guestName')}</Typography>
+          <Typography variant="heading">
+            {user?.user_metadata.full_name ?? user?.email ?? t('guestName')}
+          </Typography>
           <Typography color="textSecondary" variant="body">
-            {t('guestDescription')}
+            {user ? t('accountDescription') : t('guestDescription')}
           </Typography>
         </View>
       </Card>
@@ -229,17 +255,27 @@ export function ProfileScreen() {
           {t('sections.account')}
         </Typography>
         <Card padded={false}>
-          <ProfileRow
-            disabled
-            icon={<LogOut color={theme.colors.textMuted} size={21} />}
-            label={t('items.signOut')}
-          />
+          {user ? (
+            <ProfileRow
+              icon={<LogOut color={theme.colors.textMuted} size={21} />}
+              label={t('items.signOut')}
+              onPress={() => void signOut().then(() => router.replace('/auth'))}
+            />
+          ) : (
+            <ProfileRow
+              disabled={!isConfigured}
+              icon={<LogOut color={theme.colors.textMuted} size={21} />}
+              label={t('items.signIn')}
+              onPress={() => router.push('/auth')}
+            />
+          )}
           <ProfileRow
             danger
-            disabled
+            disabled={!user}
             icon={<Trash2 color={theme.colors.error} size={21} />}
             label={t('items.deleteAccount')}
             last
+            onPress={confirmDelete}
           />
         </Card>
         <Typography
@@ -247,7 +283,7 @@ export function ProfileScreen() {
           style={styles.sectionNote}
           variant="caption"
         >
-          {t('phaseOneNotice')}
+          {user ? t('signedInNotice') : t('guestNotice')}
         </Typography>
       </View>
 

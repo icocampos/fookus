@@ -1,22 +1,24 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { DEFAULT_LOCAL_PROFILE_ID } from '@/database/repositories'
 import { getRepositories } from '@/database/runtime'
+import { getActiveProfileId } from '@/services/supabase/active-identity'
+import { useAuthStore } from '@/stores/auth-store'
 import { createStatisticsBoundaries, subtractLocalDays } from '@/utils/date'
 
-export const useFocusStatistics = () =>
-  useQuery({
-    queryKey: ['sessions', 'statistics'],
+export const useFocusStatistics = () => {
+  const userId = useAuthStore((state) => state.user?.id ?? getActiveProfileId())
+  return useQuery({
+    queryKey: ['sessions', 'statistics', userId],
     queryFn: async () => {
       const now = new Date()
       const repositories = getRepositories()
       const [statistics, activity] = await Promise.all([
         repositories.sessions.getStatistics(
-          DEFAULT_LOCAL_PROFILE_ID,
+          userId,
           createStatisticsBoundaries(now),
         ),
         repositories.sessions.getDailyActivity(
-          DEFAULT_LOCAL_PROFILE_ID,
+          userId,
           subtractLocalDays(now, 27),
           now.getTime() + 1,
         ),
@@ -25,3 +27,4 @@ export const useFocusStatistics = () =>
       return { activity, statistics }
     },
   })
+}

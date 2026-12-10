@@ -2,6 +2,12 @@
   "title": "Profilo",
   "guestName": "Profilo locale",
   "guestDescription": "I tuoi dati di concentrazione restano su questo dispositivo.",
+  "accountDescription": "L'identità del tuo account è disponibile offline su questo dispositivo.",
+  "cancel": "Annulla",
+  "errorTitle": "Errore account",
+  "deleteConfirmation": "Eliminare definitivamente questo account? I dati locali dell'ospite restano separati.",
+  "signedInNotice": "La disconnessione riporta al profilo ospite isolato.",
+  "guestNotice": "Accedi per usare un profilo account separato.",
   "subscription": {
     "title": "Piano",
     "free": "Gratuito",
@@ -22,6 +28,7 @@
     "privacy": "Informativa sulla privacy",
     "terms": "Termini di servizio",
     "signOut": "Esci",
+    "signIn": "Accedi o crea account",
     "deleteAccount": "Elimina account"
   },
   "unavailableOffline": "Questa azione sull'account richiede una connessione internet.",

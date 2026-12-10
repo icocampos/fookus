@@ -2,6 +2,12 @@
   "title": "Profile",
   "guestName": "Local profile",
   "guestDescription": "Your focus data stays on this device.",
+  "accountDescription": "Your account identity is available offline on this device.",
+  "cancel": "Cancel",
+  "errorTitle": "Account error",
+  "deleteConfirmation": "Permanently delete this account? Local guest data is kept separate.",
+  "signedInNotice": "Signing out switches back to the isolated guest profile.",
+  "guestNotice": "Sign in to use a separate account profile.",
   "subscription": {
     "title": "Plan",
     "free": "Free",
@@ -22,6 +28,7 @@
     "privacy": "Privacy policy",
     "terms": "Terms of service",
     "signOut": "Sign out",
+    "signIn": "Sign in or create account",
     "deleteAccount": "Delete account"
   },
   "unavailableOffline": "This account action requires an internet connection.",

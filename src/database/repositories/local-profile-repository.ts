@@ -1,7 +1,7 @@
 import type { LocalProfile } from './types'
 import type { SQLiteDatabase } from 'expo-sqlite'
 
-export const DEFAULT_LOCAL_PROFILE_ID = '00000000-0000-4000-8000-000000000001'
+export { GUEST_PROFILE_ID as DEFAULT_LOCAL_PROFILE_ID } from '@/services/supabase/active-identity'
 
 interface LocalProfileDatabaseRow {
   readonly id: string

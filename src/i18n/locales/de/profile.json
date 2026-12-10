@@ -2,6 +2,12 @@
   "title": "Profil",
   "guestName": "Lokales Profil",
   "guestDescription": "Deine Fokusdaten bleiben auf diesem Gerät.",
+  "accountDescription": "Deine Kontoidentität ist auf diesem Gerät offline verfügbar.",
+  "cancel": "Abbrechen",
+  "errorTitle": "Kontofehler",
+  "deleteConfirmation": "Dieses Konto dauerhaft löschen? Lokale Gastdaten bleiben getrennt.",
+  "signedInNotice": "Nach dem Abmelden wird zum isolierten Gastprofil gewechselt.",
+  "guestNotice": "Melde dich an, um ein separates Kontoprofil zu verwenden.",
   "subscription": {
     "title": "Tarif",
     "free": "Kostenlos",
@@ -22,6 +28,7 @@
     "privacy": "Datenschutzerklärung",
     "terms": "Nutzungsbedingungen",
     "signOut": "Abmelden",
+    "signIn": "Anmelden oder Konto erstellen",
     "deleteAccount": "Konto löschen"
   },
   "unavailableOffline": "Für diese Kontoaktion ist eine Internetverbindung erforderlich.",
