@@ -49,6 +49,8 @@ Supabase is planned for authentication, profiles, and cloud synchronization. It 
    EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_publishable_key
    ```
 
+   `EXPO_PUBLIC_SUPABASE_KEY` is accepted as an alias of the publishable key.
+
 4. Never put a service-role key, database password, JWT secret, or webhook secret in an `EXPO_PUBLIC_` variable.
 5. When Phase 3 starts, install the client:
 

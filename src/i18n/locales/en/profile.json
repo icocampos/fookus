@@ -32,5 +32,5 @@
     "deleteAccount": "Delete account"
   },
   "unavailableOffline": "This account action requires an internet connection.",
-  "phaseOneNotice": "Cloud accounts and subscriptions will be available in a future phase."
+  "phaseOneNotice": "Subscriptions will be available in a future phase."
 }

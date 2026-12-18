@@ -4,8 +4,12 @@ import { Platform } from 'react-native'
 import type { SupportedStorage } from '@supabase/supabase-js'
 
 const CHUNK_SIZE = 1_800
-const manifestKey = (key: string) => `${key}:manifest`
-const chunkKey = (key: string, index: number) => `${key}:${index}`
+
+// SecureStore rejects empty keys and anything outside [A-Za-z0-9._-].
+const secureStoreKey = (key: string) => key.replace(/[^A-Za-z0-9._-]/g, '_')
+const manifestKey = (key: string) => `${secureStoreKey(key)}.manifest`
+const chunkKey = (key: string, index: number) =>
+  `${secureStoreKey(key)}.${index}`
 
 const webStorage: SupportedStorage = {
   getItem: (key) =>

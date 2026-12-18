@@ -32,5 +32,5 @@
     "deleteAccount": "Eliminar cuenta"
   },
   "unavailableOffline": "Esta acción de cuenta requiere conexión a internet.",
-  "phaseOneNotice": "Las cuentas en la nube y las suscripciones estarán disponibles en una fase futura."
+  "phaseOneNotice": "Las suscripciones estarán disponibles en una fase futura."
 }

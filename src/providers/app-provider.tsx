@@ -75,9 +75,14 @@ export const AppProvider = ({ children }: PropsWithChildren) => {
       try {
         await initializeDatabase()
         await getRepositories().localProfiles.ensure(GUEST_PROFILE_ID)
-        await useAuthStore.getState().initialize()
       } catch (error) {
         throw new Error(`SQLite initialization failed: ${describeError(error)}`)
+      }
+
+      try {
+        await useAuthStore.getState().initialize()
+      } catch (error) {
+        console.warn('[Fookus bootstrap] Authentication unavailable', error)
       }
 
       try {

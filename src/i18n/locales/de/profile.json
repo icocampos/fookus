@@ -32,5 +32,5 @@
     "deleteAccount": "Konto löschen"
   },
   "unavailableOffline": "Für diese Kontoaktion ist eine Internetverbindung erforderlich.",
-  "phaseOneNotice": "Cloud-Konten und Abonnements werden in einer späteren Phase verfügbar sein."
+  "phaseOneNotice": "Abonnements werden in einer späteren Phase verfügbar sein."
 }

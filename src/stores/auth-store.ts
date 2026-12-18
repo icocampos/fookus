@@ -58,9 +58,16 @@ export const useAuthStore = create<AuthState>((set) => ({
     }
     const client = supabase
 
-    const { data, error } = await client.auth.getSession()
-    if (error) set({ error: error.message })
-    await applySession(data.session)
+    try {
+      const { data, error } = await client.auth.getSession()
+      if (error) set({ error: error.message })
+      await applySession(data.session)
+    } catch (error) {
+      set({
+        error: error instanceof Error ? error.message : String(error),
+      })
+      await applySession(null)
+    }
 
     client.auth.onAuthStateChange((_event, session) => {
       void applySession(session)

@@ -89,30 +89,60 @@ export const signInWithOAuth = async (provider: Provider) => {
     throw new Error('The authentication provider did not return a URL.')
 
   const result = await WebBrowser.openAuthSessionAsync(data.url, redirectTo)
-  if (result.type === 'success') await consumeAuthCallback(result.url)
+  if (result.type !== 'success') return 'cancelled' as const
+  await consumeAuthCallback(result.url)
+  return 'completed' as const
 }
 
 export const signInWithApple = async () => {
   if (Platform.OS !== 'ios') return signInWithOAuth('apple')
 
-  const nonce = Crypto.randomUUID()
-  const credential = await AppleAuthentication.signInAsync({
-    requestedScopes: [
-      AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
-      AppleAuthentication.AppleAuthenticationScope.EMAIL,
-    ],
-    nonce,
-  })
+  const rawNonce = Crypto.randomUUID()
+  const hashedNonce = await Crypto.digestStringAsync(
+    Crypto.CryptoDigestAlgorithm.SHA256,
+    rawNonce,
+  )
+  let credential: AppleAuthentication.AppleAuthenticationCredential
+  try {
+    credential = await AppleAuthentication.signInAsync({
+      requestedScopes: [
+        AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
+        AppleAuthentication.AppleAuthenticationScope.EMAIL,
+      ],
+      nonce: hashedNonce,
+    })
+  } catch (error) {
+    if (isAppleCancellation(error)) return 'cancelled' as const
+    throw error
+  }
   if (!credential.identityToken)
     throw new Error('Apple did not return an identity token.')
 
-  const { error } = await requireClient().auth.signInWithIdToken({
+  const client = requireClient()
+  const { error } = await client.auth.signInWithIdToken({
     provider: 'apple',
     token: credential.identityToken,
-    nonce,
+    nonce: rawNonce,
   })
   if (error) throw error
+
+  const fullName = [
+    credential.fullName?.givenName,
+    credential.fullName?.familyName,
+  ]
+    .filter((part): part is string => Boolean(part))
+    .join(' ')
+  if (fullName) {
+    await client.auth.updateUser({ data: { full_name: fullName } })
+  }
+  return 'completed' as const
 }
+
+const isAppleCancellation = (error: unknown) =>
+  typeof error === 'object' &&
+  error !== null &&
+  'code' in error &&
+  error.code === 'ERR_REQUEST_CANCELED'
 
 export const deleteAccount = async () => {
   const client = requireClient()
