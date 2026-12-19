@@ -56,14 +56,22 @@ No unchecked runtime gate should be reported as passed without evidence from the
 
 ## Phase 3 — Supabase authentication and user profiles
 
-- [ ] Add Supabase client and secure session persistence
-- [ ] Implement email/password sign-in, registration, verification, and recovery
-- [ ] Implement Google and Apple sign-in with deep-link handling
-- [ ] Add protected navigation and explicit loading/error states
-- [ ] Preserve offline access for an already established local identity
-- [ ] Implement sign-out, account switching, and local data isolation
-- [ ] Implement account deletion and optional guest path required by platform review
-- [ ] Add profile table migration and Row Level Security policies
+- [x] Add Supabase client and secure session persistence
+- [x] Implement email/password sign-in, registration, verification, and recovery
+- [x] Implement Google and Apple sign-in with deep-link handling
+- [x] Add protected navigation and explicit loading/error states
+- [x] Preserve offline access for an already established local identity
+- [x] Implement sign-out, account switching, and local data isolation
+- [x] Implement account deletion and optional guest path required by platform review
+- [x] Add profile table migration and Row Level Security policies
+
+### Phase 3 integration and verification gates
+
+- [ ] Correct the configured Supabase project URL and apply all remote migrations
+- [ ] Verify email confirmation and password recovery links on Android and iOS
+- [ ] Verify Google and Apple provider configuration and deep-link return on physical devices
+- [ ] Run the profile RLS suite and prove isolation with two authenticated users
+- [ ] Verify cached identity, profile switching, and active-session isolation while offline
 
 ## Phase 4 — Cloud synchronization and account data management
 

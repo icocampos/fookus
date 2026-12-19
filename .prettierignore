@@ -1,4 +1,5 @@
 .expo
+.agents
 coverage
 dist
 drizzle

@@ -13,8 +13,9 @@ import {
   Timer,
   Trash2,
 } from 'lucide-react-native'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Alert, Pressable, StyleSheet, View } from 'react-native'
+import { Alert, Pressable, StyleSheet, TextInput, View } from 'react-native'
 
 import { Screen } from '@/components/layout/screen'
 import { Button } from '@/components/ui/button'
@@ -23,6 +24,11 @@ import { Typography } from '@/components/ui/typography'
 import { deleteAccount } from '@/services/supabase/auth'
 import { useAuthStore } from '@/stores/auth-store'
 import { useTheme } from '@/theme'
+
+import {
+  useRemoteProfile,
+  useUpdateRemoteProfile,
+} from '../hooks/use-remote-profile'
 
 import type { ReactNode } from 'react'
 
@@ -104,10 +110,19 @@ function ProfileRow({
 export function ProfileScreen() {
   const { t } = useTranslation('profile')
   const { theme } = useTheme()
-  const user = useAuthStore((state) => state.user)
+  const identity = useAuthStore((state) => state.identity)
+  const isOfflineIdentity = useAuthStore((state) => state.isOfflineIdentity)
   const signOut = useAuthStore((state) => state.signOut)
   const isConfigured = useAuthStore((state) => state.isConfigured)
+  const remoteProfile = useRemoteProfile()
+  const updateProfile = useUpdateRemoteProfile()
+  const [displayNameDraft, setDisplayNameDraft] = useState<string | null>(null)
   const iconColor = theme.colors.textSecondary
+  const displayName =
+    displayNameDraft ??
+    remoteProfile.data?.displayName ??
+    identity?.displayName ??
+    ''
 
   const confirmDelete = () => {
     Alert.alert(t('items.deleteAccount'), t('deleteConfirmation'), [
@@ -117,7 +132,7 @@ export function ProfileScreen() {
         style: 'destructive',
         onPress: () =>
           void deleteAccount()
-            .then(() => signOut())
+            .then(() => router.replace('/auth'))
             .catch((error: unknown) =>
               Alert.alert(
                 t('errorTitle'),
@@ -159,13 +174,65 @@ export function ProfileScreen() {
         </View>
         <View style={styles.identityCopy}>
           <Typography variant="heading">
-            {user?.user_metadata.full_name ?? user?.email ?? t('guestName')}
+            {remoteProfile.data?.displayName ??
+              identity?.displayName ??
+              identity?.email ??
+              t('guestName')}
           </Typography>
           <Typography color="textSecondary" variant="body">
-            {user ? t('accountDescription') : t('guestDescription')}
+            {identity ? t('accountDescription') : t('guestDescription')}
           </Typography>
         </View>
       </Card>
+
+      {identity ? (
+        <Card style={styles.profileEditor}>
+          <Typography variant="label">{t('displayName')}</Typography>
+          <TextInput
+            accessibilityLabel={t('displayName')}
+            editable={!isOfflineIdentity && !updateProfile.isPending}
+            maxLength={80}
+            onChangeText={setDisplayNameDraft}
+            placeholder={t('displayNamePlaceholder')}
+            placeholderTextColor={theme.colors.textMuted}
+            style={[
+              styles.input,
+              {
+                borderColor: theme.colors.borderStrong,
+                color: theme.colors.textPrimary,
+              },
+            ]}
+            value={displayName}
+          />
+          {isOfflineIdentity ? (
+            <Typography color="textMuted" variant="caption">
+              {t('profileOffline')}
+            </Typography>
+          ) : null}
+          {remoteProfile.error ? (
+            <Typography color="error" variant="caption">
+              {remoteProfile.error.message}
+            </Typography>
+          ) : null}
+          {updateProfile.error ? (
+            <Typography color="error" variant="caption">
+              {updateProfile.error.message}
+            </Typography>
+          ) : null}
+          <Button
+            disabled={isOfflineIdentity}
+            fullWidth
+            label={t('saveProfile')}
+            loading={updateProfile.isPending}
+            onPress={() =>
+              updateProfile.mutate(displayName, {
+                onSuccess: () => setDisplayNameDraft(null),
+              })
+            }
+            size="compact"
+          />
+        </Card>
+      ) : null}
 
       <View style={styles.section}>
         <Typography color="textSecondary" variant="label">
@@ -255,7 +322,7 @@ export function ProfileScreen() {
           {t('sections.account')}
         </Typography>
         <Card padded={false}>
-          {user ? (
+          {identity ? (
             <ProfileRow
               icon={<LogOut color={theme.colors.textMuted} size={21} />}
               label={t('items.signOut')}
@@ -271,7 +338,7 @@ export function ProfileScreen() {
           )}
           <ProfileRow
             danger
-            disabled={!user}
+            disabled={!identity}
             icon={<Trash2 color={theme.colors.error} size={21} />}
             label={t('items.deleteAccount')}
             last
@@ -283,7 +350,7 @@ export function ProfileScreen() {
           style={styles.sectionNote}
           variant="caption"
         >
-          {user ? t('signedInNotice') : t('guestNotice')}
+          {identity ? t('signedInNotice') : t('guestNotice')}
         </Typography>
       </View>
 
@@ -338,6 +405,16 @@ const styles = StyleSheet.create({
   },
   planActions: {
     gap: 6,
+  },
+  profileEditor: {
+    gap: 12,
+  },
+  input: {
+    borderRadius: 12,
+    borderWidth: 1,
+    fontSize: 16,
+    minHeight: 48,
+    paddingHorizontal: 14,
   },
   planCard: {
     gap: 18,

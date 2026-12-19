@@ -8,6 +8,10 @@
   "deleteConfirmation": "Eliminare definitivamente questo account? I dati locali dell'ospite restano separati.",
   "signedInNotice": "La disconnessione riporta al profilo ospite isolato.",
   "guestNotice": "Accedi per usare un profilo account separato.",
+  "displayName": "Nome visualizzato",
+  "displayNamePlaceholder": "Come dobbiamo chiamarti?",
+  "saveProfile": "Salva profilo",
+  "profileOffline": "Riconnettiti per modificare il profilo cloud.",
   "subscription": {
     "title": "Piano",
     "free": "Gratuito",

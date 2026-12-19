@@ -8,6 +8,10 @@
   "deleteConfirmation": "Excluir esta conta permanentemente? Os dados locais do perfil convidado permanecem separados.",
   "signedInNotice": "Ao sair, o aplicativo volta ao perfil convidado isolado.",
   "guestNotice": "Entre para usar um perfil de conta separado.",
+  "displayName": "Nome de exibição",
+  "displayNamePlaceholder": "Como devemos chamar você?",
+  "saveProfile": "Salvar perfil",
+  "profileOffline": "Reconecte-se para editar seu perfil na nuvem.",
   "subscription": {
     "title": "Plano",
     "free": "Grátis",

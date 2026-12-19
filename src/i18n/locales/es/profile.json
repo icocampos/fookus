@@ -8,6 +8,10 @@
   "deleteConfirmation": "¿Eliminar esta cuenta permanentemente? Los datos locales del perfil de invitado permanecen separados.",
   "signedInNotice": "Al cerrar sesión se vuelve al perfil de invitado aislado.",
   "guestNotice": "Inicia sesión para usar un perfil de cuenta separado.",
+  "displayName": "Nombre visible",
+  "displayNamePlaceholder": "¿Cómo debemos llamarte?",
+  "saveProfile": "Guardar perfil",
+  "profileOffline": "Vuelve a conectarte para editar tu perfil en la nube.",
   "subscription": {
     "title": "Plan",
     "free": "Gratis",

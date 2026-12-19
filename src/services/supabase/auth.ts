@@ -4,6 +4,8 @@ import * as Linking from 'expo-linking'
 import * as WebBrowser from 'expo-web-browser'
 import { Platform } from 'react-native'
 
+import { synchronizeAuthSession } from '@/stores/auth-store'
+
 import { supabase } from './client'
 
 import type { Provider } from '@supabase/supabase-js'
@@ -16,11 +18,12 @@ const requireClient = () => {
 }
 
 export const signInWithPassword = async (email: string, password: string) => {
-  const { error } = await requireClient().auth.signInWithPassword({
+  const { data, error } = await requireClient().auth.signInWithPassword({
     email: email.trim(),
     password,
   })
   if (error) throw error
+  await synchronizeAuthSession(data.session)
 }
 
 export const signUpWithPassword = async (email: string, password: string) => {
@@ -31,6 +34,7 @@ export const signUpWithPassword = async (email: string, password: string) => {
     options: { emailRedirectTo: redirectTo },
   })
   if (error) throw error
+  if (data.session) await synchronizeAuthSession(data.session)
   return { requiresVerification: data.session === null }
 }
 
@@ -54,27 +58,40 @@ export const updatePassword = async (password: string) => {
 export const consumeAuthCallback = async (url: string) => {
   const client = requireClient()
   const parsed = Linking.parse(url)
+  const fragment = url.split('#')[1]
+  const params = new URLSearchParams(fragment ?? url.split('?')[1] ?? '')
+  const callbackError =
+    params.get('error_description') ??
+    params.get('error') ??
+    (typeof parsed.queryParams?.error_description === 'string'
+      ? parsed.queryParams.error_description
+      : null)
+  if (callbackError) throw new Error(callbackError)
+
   const code =
     typeof parsed.queryParams?.code === 'string'
       ? parsed.queryParams.code
       : null
   if (code) {
-    const { error } = await client.auth.exchangeCodeForSession(code)
+    const { data, error } = await client.auth.exchangeCodeForSession(code)
     if (error) throw error
+    await synchronizeAuthSession(data.session)
     return
   }
 
-  const fragment = url.split('#')[1]
-  const params = new URLSearchParams(fragment ?? url.split('?')[1] ?? '')
   const accessToken = params.get('access_token')
   const refreshToken = params.get('refresh_token')
   if (accessToken && refreshToken) {
-    const { error } = await client.auth.setSession({
+    const { data, error } = await client.auth.setSession({
       access_token: accessToken,
       refresh_token: refreshToken,
     })
     if (error) throw error
+    await synchronizeAuthSession(data.session)
+    return
   }
+
+  throw new Error('Authentication callback did not include a session code.')
 }
 
 export const signInWithOAuth = async (provider: Provider) => {
@@ -119,12 +136,13 @@ export const signInWithApple = async () => {
     throw new Error('Apple did not return an identity token.')
 
   const client = requireClient()
-  const { error } = await client.auth.signInWithIdToken({
+  const { data, error } = await client.auth.signInWithIdToken({
     provider: 'apple',
     token: credential.identityToken,
     nonce: rawNonce,
   })
   if (error) throw error
+  await synchronizeAuthSession(data.session)
 
   const fullName = [
     credential.fullName?.givenName,
@@ -148,5 +166,9 @@ export const deleteAccount = async () => {
   const client = requireClient()
   const { error } = await client.rpc('delete_user_account')
   if (error) throw error
-  await client.auth.signOut({ scope: 'local' })
+  try {
+    await client.auth.signOut({ scope: 'local' })
+  } finally {
+    await synchronizeAuthSession(null)
+  }
 }

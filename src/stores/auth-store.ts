@@ -2,18 +2,32 @@ import { AppState } from 'react-native'
 import { create } from 'zustand'
 
 import { getRepositories } from '@/database/runtime'
-import { setActiveProfileId } from '@/services/supabase/active-identity'
+import { queryClient } from '@/providers/query-client'
+import {
+  getActiveProfileId,
+  GUEST_PROFILE_ID,
+  setActiveProfileId,
+} from '@/services/supabase/active-identity'
 import { supabase } from '@/services/supabase/client'
+import {
+  clearCachedIdentity,
+  readCachedIdentity,
+  writeCachedIdentity,
+  type AuthIdentity,
+} from '@/services/supabase/identity-cache'
+import { useFocusSessionStore } from '@/stores/focus-session-store'
+import { usePreferencesStore } from '@/stores/preferences-store'
 
-import type { Session, User } from '@supabase/supabase-js'
+import type { Session } from '@supabase/supabase-js'
 
 type AuthStatus = 'loading' | 'guest' | 'authenticated'
 
 interface AuthState {
   readonly status: AuthStatus
   readonly session: Session | null
-  readonly user: User | null
+  readonly identity: AuthIdentity | null
   readonly isConfigured: boolean
+  readonly isOfflineIdentity: boolean
   readonly error: string | null
   initialize(): Promise<void>
   continueAsGuest(): Promise<void>
@@ -21,56 +35,130 @@ interface AuthState {
 }
 
 let initialized = false
+let transitionQueue = Promise.resolve()
 
-const applySession = async (session: Session | null) => {
-  const user = session?.user ?? null
-  setActiveProfileId(user?.id ?? null)
-  if (user) {
-    await getRepositories().localProfiles.ensure(user.id, {
-      authUserId: user.id,
-      displayName:
-        typeof user.user_metadata.full_name === 'string'
-          ? user.user_metadata.full_name
-          : null,
-    })
+const identityFromSession = (session: Session): AuthIdentity => ({
+  id: session.user.id,
+  email: session.user.email ?? null,
+  displayName:
+    typeof session.user.user_metadata.full_name === 'string'
+      ? session.user.user_metadata.full_name
+      : null,
+})
+
+const transitionLocalIdentity = async (
+  identity: AuthIdentity | null,
+  recoverFocus: boolean,
+) => {
+  const nextProfileId = identity?.id ?? GUEST_PROFILE_ID
+  const previousProfileId = getActiveProfileId()
+  const identityChanged = previousProfileId !== nextProfileId
+  const repositories = getRepositories()
+
+  if (identityChanged) {
+    const focus = useFocusSessionStore.getState()
+    if (focus.session) await focus.emergencyExit()
+    focus.dismissCompletedSession()
   }
+
+  setActiveProfileId(nextProfileId)
+  await repositories.localProfiles.ensure(nextProfileId, {
+    authUserId: identity?.id ?? null,
+    displayName: identity?.displayName ?? null,
+  })
+
+  if (identityChanged) {
+    const settings = await repositories.settings.get(nextProfileId)
+    if (settings) usePreferencesStore.getState().replaceFromProfile(settings)
+    queryClient.clear()
+    if (recoverFocus) await useFocusSessionStore.getState().recover()
+  }
+}
+
+const applySession = async (
+  session: Session | null,
+  options: {
+    readonly recoverFocus: boolean
+    readonly clearIdentityCache?: boolean
+  },
+) => {
+  const identity = session ? identityFromSession(session) : null
+  await transitionLocalIdentity(identity, options.recoverFocus)
+
+  if (identity) await writeCachedIdentity(identity)
+  else if (options.clearIdentityCache) await clearCachedIdentity()
+
   useAuthStore.setState({
     session,
-    user,
-    status: user ? 'authenticated' : 'guest',
+    identity,
+    status: identity ? 'authenticated' : 'guest',
+    isOfflineIdentity: false,
     error: null,
   })
 }
 
+const enqueueSession = (
+  session: Session | null,
+  options: {
+    readonly recoverFocus: boolean
+    readonly clearIdentityCache?: boolean
+  },
+) => {
+  transitionQueue = transitionQueue
+    .catch(() => undefined)
+    .then(() => applySession(session, options))
+  return transitionQueue
+}
+
+export const synchronizeAuthSession = (session: Session | null) =>
+  enqueueSession(session, { recoverFocus: true })
+
 export const useAuthStore = create<AuthState>((set) => ({
   status: 'loading',
   session: null,
-  user: null,
+  identity: null,
   isConfigured: supabase !== null,
+  isOfflineIdentity: false,
   error: null,
   async initialize() {
-    if (initialized) return
+    if (initialized) return transitionQueue
     initialized = true
 
     if (!supabase) {
-      await applySession(null)
+      await enqueueSession(null, {
+        recoverFocus: false,
+        clearIdentityCache: true,
+      })
       return
     }
     const client = supabase
 
     try {
       const { data, error } = await client.auth.getSession()
-      if (error) set({ error: error.message })
-      await applySession(data.session)
+      if (error) throw error
+      await enqueueSession(data.session, { recoverFocus: false })
     } catch (error) {
-      set({
-        error: error instanceof Error ? error.message : String(error),
-      })
-      await applySession(null)
+      const cachedIdentity = await readCachedIdentity()
+      if (cachedIdentity) {
+        await transitionLocalIdentity(cachedIdentity, false)
+        set({
+          session: null,
+          identity: cachedIdentity,
+          status: 'authenticated',
+          isOfflineIdentity: true,
+          error: error instanceof Error ? error.message : String(error),
+        })
+      } else {
+        await enqueueSession(null, { recoverFocus: false })
+        set({ error: error instanceof Error ? error.message : String(error) })
+      }
     }
 
     client.auth.onAuthStateChange((_event, session) => {
-      void applySession(session)
+      void enqueueSession(session, {
+        recoverFocus: true,
+        clearIdentityCache: session === null,
+      })
     })
     AppState.addEventListener('change', (state) => {
       if (state === 'active') client.auth.startAutoRefresh()
@@ -78,13 +166,20 @@ export const useAuthStore = create<AuthState>((set) => ({
     })
   },
   async continueAsGuest() {
-    await applySession(null)
+    if (supabase) await supabase.auth.signOut({ scope: 'local' })
+    await enqueueSession(null, {
+      recoverFocus: true,
+      clearIdentityCache: true,
+    })
   },
   async signOut() {
     if (supabase) {
       const { error } = await supabase.auth.signOut({ scope: 'local' })
       if (error) throw error
     }
-    await applySession(null)
+    await enqueueSession(null, {
+      recoverFocus: true,
+      clearIdentityCache: true,
+    })
   },
 }))

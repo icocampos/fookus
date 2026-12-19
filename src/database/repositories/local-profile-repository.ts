@@ -42,6 +42,23 @@ export class SQLiteLocalProfileRepository {
         now,
         now,
       )
+      if (
+        options.authUserId !== undefined ||
+        options.displayName !== undefined
+      ) {
+        this.database.runSync(
+          `UPDATE local_profiles SET
+            auth_user_id = COALESCE(?, auth_user_id),
+            display_name = COALESCE(?, display_name),
+            updated_at = ?,
+            version = version + 1
+          WHERE id = ?`,
+          options.authUserId ?? null,
+          options.displayName ?? null,
+          now,
+          profileId,
+        )
+      }
     })
 
     return this.getRequired(profileId)

@@ -8,6 +8,10 @@
   "deleteConfirmation": "Permanently delete this account? Local guest data is kept separate.",
   "signedInNotice": "Signing out switches back to the isolated guest profile.",
   "guestNotice": "Sign in to use a separate account profile.",
+  "displayName": "Display name",
+  "displayNamePlaceholder": "How should we call you?",
+  "saveProfile": "Save profile",
+  "profileOffline": "Reconnect to edit your cloud profile.",
   "subscription": {
     "title": "Plan",
     "free": "Free",

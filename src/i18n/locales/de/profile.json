@@ -8,6 +8,10 @@
   "deleteConfirmation": "Dieses Konto dauerhaft löschen? Lokale Gastdaten bleiben getrennt.",
   "signedInNotice": "Nach dem Abmelden wird zum isolierten Gastprofil gewechselt.",
   "guestNotice": "Melde dich an, um ein separates Kontoprofil zu verwenden.",
+  "displayName": "Anzeigename",
+  "displayNamePlaceholder": "Wie sollen wir dich nennen?",
+  "saveProfile": "Profil speichern",
+  "profileOffline": "Stelle die Verbindung wieder her, um dein Cloud-Profil zu bearbeiten.",
   "subscription": {
     "title": "Tarif",
     "free": "Kostenlos",

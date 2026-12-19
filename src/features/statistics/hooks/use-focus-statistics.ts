@@ -6,7 +6,9 @@ import { useAuthStore } from '@/stores/auth-store'
 import { createStatisticsBoundaries, subtractLocalDays } from '@/utils/date'
 
 export const useFocusStatistics = () => {
-  const userId = useAuthStore((state) => state.user?.id ?? getActiveProfileId())
+  const userId = useAuthStore(
+    (state) => state.identity?.id ?? getActiveProfileId(),
+  )
   return useQuery({
     queryKey: ['sessions', 'statistics', userId],
     queryFn: async () => {

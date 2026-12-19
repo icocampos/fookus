@@ -7,7 +7,9 @@ import { useAuthStore } from '@/stores/auth-store'
 export const sessionHistoryQueryKey = ['sessions', 'history'] as const
 
 export const useSessionHistory = () => {
-  const userId = useAuthStore((state) => state.user?.id ?? getActiveProfileId())
+  const userId = useAuthStore(
+    (state) => state.identity?.id ?? getActiveProfileId(),
+  )
   return useQuery({
     queryKey: [...sessionHistoryQueryKey, userId],
     queryFn: () =>

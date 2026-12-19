@@ -1,4 +1,4 @@
-import { router, useLocalSearchParams } from 'expo-router'
+import { router } from 'expo-router'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { StyleSheet, TextInput, View } from 'react-native'
@@ -22,25 +22,21 @@ type Mode = 'sign-in' | 'sign-up' | 'recovery' | 'update-password'
 
 const MIN_PASSWORD_LENGTH = 8
 
-export function AuthScreen() {
+interface AuthScreenProps {
+  readonly initialMode?: Mode
+}
+
+export function AuthScreen({ initialMode = 'sign-in' }: AuthScreenProps) {
   const { t } = useTranslation('auth')
   const { theme } = useTheme()
-  const params = useLocalSearchParams<{ mode?: string | string[] }>()
-  const paramMode = Array.isArray(params.mode) ? params.mode[0] : params.mode
   const isConfigured = useAuthStore((state) => state.isConfigured)
   const continueAsGuest = useAuthStore((state) => state.continueAsGuest)
-  const [mode, setMode] = useState<Mode>('sign-in')
-  const [seenParam, setSeenParam] = useState(paramMode)
+  const [mode, setMode] = useState<Mode>(initialMode)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
-
-  if (paramMode !== seenParam) {
-    setSeenParam(paramMode)
-    if (paramMode === 'update-password') setMode('update-password')
-  }
 
   const selectMode = (next: Mode) => {
     setError(null)

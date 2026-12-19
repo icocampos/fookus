@@ -2,7 +2,9 @@ import Storage from 'expo-sqlite/kv-store'
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
 
-import type { LanguagePreference } from '@/i18n'
+import { isSupportedLanguage, type LanguagePreference } from '@/i18n'
+
+import type { UserSettings } from '@/database/repositories'
 
 export type ThemePreference = 'system' | 'light' | 'dark'
 
@@ -15,6 +17,7 @@ interface PreferencesState {
   readonly setThemePreference: (preference: ThemePreference) => void
   readonly setNotificationsEnabled: (enabled: boolean) => void
   readonly setKeepAwakeEnabled: (enabled: boolean) => void
+  readonly replaceFromProfile: (settings: UserSettings) => void
 }
 
 export const usePreferencesStore = create<PreferencesState>()(
@@ -30,6 +33,18 @@ export const usePreferencesStore = create<PreferencesState>()(
       setNotificationsEnabled: (notificationsEnabled) =>
         set({ notificationsEnabled }),
       setKeepAwakeEnabled: (keepAwakeEnabled) => set({ keepAwakeEnabled }),
+      replaceFromProfile: (settings) =>
+        set({
+          languagePreference:
+            settings.followsSystemLanguage || !settings.language
+              ? 'system'
+              : isSupportedLanguage(settings.language)
+                ? settings.language
+                : 'system',
+          themePreference: settings.theme,
+          notificationsEnabled: settings.notificationsEnabled,
+          keepAwakeEnabled: settings.keepAwakeEnabled,
+        }),
     }),
     {
       name: 'fookus.preferences.v1',

@@ -3,12 +3,14 @@ import { StatusBar } from 'expo-status-bar'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 
 import { AppProvider } from '@/providers/app-provider'
+import { useAuthStore } from '@/stores/auth-store'
 import { useTheme } from '@/theme'
 
 import '../../global.css'
 
 const RootNavigator = () => {
   const { colorScheme, theme } = useTheme()
+  const status = useAuthStore((state) => state.status)
 
   return (
     <>
@@ -18,7 +20,13 @@ const RootNavigator = () => {
           contentStyle: { backgroundColor: theme.colors.background },
           headerShown: false,
         }}
-      />
+      >
+        <Stack.Protected guard={status !== 'authenticated'}>
+          <Stack.Screen name="auth/index" />
+        </Stack.Protected>
+        <Stack.Screen name="auth/callback" />
+        <Stack.Screen name="auth/update-password" />
+      </Stack>
     </>
   )
 }
